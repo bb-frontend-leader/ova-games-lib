@@ -147,6 +147,7 @@ const LIMITS: QuestionLimits = {
 export default function GameJeopardyPage() {
   const editor = useGameEditor(DEFAULT_QUESTIONS);
   const CATEGORIES = useMemo(() => toCategories(editor.content), [editor.content]);
+  const intro = useGameEditor('Elige una casilla del tablero, responde y suma puntos. ¡Cuidado con la apuesta doble!');
   const [feedback, setFeedback] = useState<ResultState>(null);
 
   const handleResult = ({ result }: { result: boolean }) => setFeedback(result ? 'success' : 'wrong');
@@ -155,6 +156,7 @@ export default function GameJeopardyPage() {
     <GamePage
       link="/juegos/tablero-de-preguntas"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -218,7 +220,7 @@ Categoría: Ciencias
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameJeopardy.Init textInit="Elige una casilla del tablero, responde y suma puntos. ¡Cuidado con la apuesta doble!" />
+            <GameJeopardy.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

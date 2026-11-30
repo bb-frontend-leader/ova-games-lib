@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameRana } from '@/games/game-rana';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameRanaPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'rana');
+  const intro = useGameEditor('Responde bien para ganar monedas y lánzalas a los hoyos de la mesa de rana.');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +73,7 @@ export default function GameRanaPage() {
     <GamePage
       link="/juegos/rana"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -125,7 +128,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameRana.Init textInit="Responde bien para ganar monedas y lánzalas a los hoyos de la mesa de rana." />
+            <GameRana.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

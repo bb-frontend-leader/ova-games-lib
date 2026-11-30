@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits } from '@/components';
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameFish } from '@/games/game-fish';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -58,6 +59,7 @@ export default function GameFishPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'fish');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const intro = useGameEditor('Selecciona el pez que tiene la respuesta correcta para ganar.');
 
   // Con preguntas nuevas se descarta el modal que estuviera abierto.
   const [seenVersion, setSeenVersion] = useState(editor.version);
@@ -75,6 +77,7 @@ export default function GameFishPage() {
     <GamePage
       link="/juegos/pesca"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -131,10 +134,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameFish.Init
-              labelButton="¡Empezar!"
-              labelInstruction="Selecciona el pez que tiene la respuesta correcta para ganar."
-            />
+            <GameFish.Init labelButton="¡Empezar!" labelInstruction={intro.content} />
           </Stage>
         </Panel.Section>
 

@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameNavalBattle } from '@/games/game-naval-battle';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -71,6 +72,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GameNavalBattlePage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'naval');
+  const intro = useGameEditor(
+    'Una flota enemiga se esconde en el mar. Acierta las preguntas para ganar disparos y hundirla.'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -80,6 +84,7 @@ export default function GameNavalBattlePage() {
     <GamePage
       link="/juegos/batalla-naval"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -135,7 +140,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameNavalBattle.Init textInit="Una flota enemiga se esconde en el mar. Acierta las preguntas para ganar disparos y hundirla." />
+            <GameNavalBattle.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

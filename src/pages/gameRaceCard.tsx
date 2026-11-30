@@ -2,6 +2,8 @@ import type { EditableQuestion, QuestionLimits } from '@/components';
 import { GamePage, QuestionsEditor, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { RaceCard } from '@/games/game-race-card';
+import { useGameEditor } from '@/hooks';
+import { escapeHtml } from '@/utils';
 
 // La página antepone «Pregunta N:» a cada enunciado.
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
@@ -61,12 +63,16 @@ const LIMITS: QuestionLimits = {
 
 export default function GameRaceCardPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'q');
+  const intro = useGameEditor(
+    'Responde bien las preguntas para superar al auto rival. Lee cada pregunta con calma, elige la opción correcta y pulsa «Comprobar». ¡Buena suerte!'
+  );
   const QUESTIONS = editor.questions;
 
   return (
     <GamePage
       link="/juegos/carrera"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -129,7 +135,7 @@ Pregunta 2: ...`}</pre>
         <RaceCard questionCount={QUESTIONS.length}>
           <Panel.Section>
             <Stage size="wide" center>
-              <RaceCard.Init messageInitial="Responde bien las preguntas para superar al auto rival. Lee cada pregunta con calma, elige la opción correcta y pulsa «Comprobar». ¡Buena suerte!" />
+              <RaceCard.Init messageInitial={escapeHtml(intro.content)} />
             </Stage>
           </Panel.Section>
 

@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameTowerBlocks } from '@/games/game-tower-blocks';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GameTowerBlocksPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'tower');
+  const intro = useGameEditor(
+    'Cada respuesta correcta te da un bloque: suéltalo con la grúa y construye la torre más alta.'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +75,7 @@ export default function GameTowerBlocksPage() {
     <GamePage
       link="/juegos/torre-de-bloques"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -125,7 +130,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameTowerBlocks.Init textInit="Cada respuesta correcta te da un bloque: suéltalo con la grúa y construye la torre más alta." />
+            <GameTowerBlocks.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

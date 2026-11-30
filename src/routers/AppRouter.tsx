@@ -18,7 +18,6 @@ const LEGACY_ROUTES: Record<string, string> = {
   '/gameQuestion': '/juegos/desafio-de-conocimiento',
   '/gameRaceCard': '/juegos/carrera',
   '/gameSpace': '/juegos/mision-espacial',
-  '/gameThisOrThat': '/juegos/cual-prefieres',
   '/gameCasino': '/juegos/apuesta-inteligente',
   '/gameFish': '/juegos/pesca',
   '/gameMemoryCard': '/juegos/memoria',
@@ -48,7 +47,6 @@ const GameQuestionPage = lazy(() => import('../pages/gameQuestion'));
 const GameRaceCardPage = lazy(() => import('../pages/gameRaceCard'));
 const GameSpacePage = lazy(() => import('../pages/gameSpace'));
 const GameStopCardPage = lazy(() => import('../pages/gameStopCard'));
-const GameThisOrThatPage = lazy(() => import('../pages/gameThisOrThat'));
 const GameRoulettePage = lazy(() => import('../pages/gameRoulette'));
 const GameJeopardyPage = lazy(() => import('../pages/gameJeopardy'));
 const GamePlinkoPage = lazy(() => import('../pages/gamePlinko'));
@@ -70,6 +68,38 @@ const GameMinesweeperPage = lazy(() => import('../pages/gameMinesweeper'));
 const GameNavalBattlePage = lazy(() => import('../pages/gameNavalBattle'));
 const GameTowerBlocksPage = lazy(() => import('../pages/gameTowerBlocks'));
 const GameEscapeRoomPage = lazy(() => import('../pages/gameEscapeRoom'));
+const GameArgollasPage = lazy(() => import('../pages/gameArgollas'));
+const GameAvesPage = lazy(() => import('../pages/gameAves'));
+const GameBunuelosPage = lazy(() => import('../pages/gameBunuelos'));
+const GameCanicasPage = lazy(() => import('../pages/gameCanicas'));
+const GameCarnavalPage = lazy(() => import('../pages/gameCarnaval'));
+const GameChivaPage = lazy(() => import('../pages/gameChiva'));
+const GameCocaPage = lazy(() => import('../pages/gameCoca'));
+const GameCohetePage = lazy(() => import('../pages/gameCohete'));
+const GameCosechaPage = lazy(() => import('../pages/gameCosecha'));
+const GameCucharaPage = lazy(() => import('../pages/gameCuchara'));
+const GameDominoPage = lazy(() => import('../pages/gameDomino'));
+const GameEncostaladosPage = lazy(() => import('../pages/gameEncostalados'));
+const GameEngranajesPage = lazy(() => import('../pages/gameEngranajes'));
+const GameEsmeraldasPage = lazy(() => import('../pages/gameEsmeraldas'));
+const GameGolosaPage = lazy(() => import('../pages/gameGolosa'));
+const GameHidroelectricaPage = lazy(() => import('../pages/gameHidroelectrica'));
+const GameLazoPage = lazy(() => import('../pages/gameLazo'));
+const GamePenaltisPage = lazy(() => import('../pages/gamePenaltis'));
+const GamePlazaPage = lazy(() => import('../pages/gamePlaza'));
+const GamePuentePage = lazy(() => import('../pages/gamePuente'));
+const GameRobotPage = lazy(() => import('../pages/gameRobot'));
+const GameRompaOllaPage = lazy(() => import('../pages/gameRompaOlla'));
+const GameRoscoPage = lazy(() => import('../pages/gameRosco'));
+const GameSancochoPage = lazy(() => import('../pages/gameSancocho'));
+const GameSilletaPage = lazy(() => import('../pages/gameSilleta'));
+const GameTiraAflojaPage = lazy(() => import('../pages/gameTiraAfloja'));
+const GameTrompoPage = lazy(() => import('../pages/gameTrompo'));
+const GameTuberiasPage = lazy(() => import('../pages/gameTuberias'));
+const GameVaraPremiosPage = lazy(() => import('../pages/gameVaraPremios'));
+const GameVueltaPage = lazy(() => import('../pages/gameVuelta'));
+const GameYermisPage = lazy(() => import('../pages/gameYermis'));
+const GameZancosPage = lazy(() => import('../pages/gameZancos'));
 
 const ActivityCheckboxPage = lazy(() => import('../pages/activityCheckbox'));
 const ActivityCrosswordPage = lazy(() => import('../pages/activityCrossword'));
@@ -107,7 +137,6 @@ export default function AppRouter() {
           <Route path="/juegos/carrera" element={<GameRaceCardPage />} />
           <Route path="/juegos/mision-espacial" element={<GameSpacePage />} />
           <Route path="/juegos/paradas-del-saber" element={<GameStopCardPage />} />
-          <Route path="/juegos/cual-prefieres" element={<GameThisOrThatPage />} />
           <Route path="/juegos/ruleta" element={<GameRoulettePage />} />
           <Route path="/juegos/tablero-de-preguntas" element={<GameJeopardyPage />} />
           <Route path="/juegos/plinko" element={<GamePlinkoPage />} />
@@ -129,6 +158,38 @@ export default function AppRouter() {
           <Route path="/juegos/batalla-naval" element={<GameNavalBattlePage />} />
           <Route path="/juegos/torre-de-bloques" element={<GameTowerBlocksPage />} />
           <Route path="/juegos/escape-room" element={<GameEscapeRoomPage />} />
+          <Route path="/juegos/carrera-de-argollas" element={<GameArgollasPage />} />
+          <Route path="/juegos/avistamiento-de-aves" element={<GameAvesPage />} />
+          <Route path="/juegos/bunuelos" element={<GameBunuelosPage />} />
+          <Route path="/juegos/canicas" element={<GameCanicasPage />} />
+          <Route path="/juegos/carnaval" element={<GameCarnavalPage />} />
+          <Route path="/juegos/chiva" element={<GameChivaPage />} />
+          <Route path="/juegos/coca" element={<GameCocaPage />} />
+          <Route path="/juegos/cohete" element={<GameCohetePage />} />
+          <Route path="/juegos/cosecha-cafetera" element={<GameCosechaPage />} />
+          <Route path="/juegos/cuchara-y-huevo" element={<GameCucharaPage />} />
+          <Route path="/juegos/domino" element={<GameDominoPage />} />
+          <Route path="/juegos/carrera-de-encostalados" element={<GameEncostaladosPage />} />
+          <Route path="/juegos/engranajes" element={<GameEngranajesPage />} />
+          <Route path="/juegos/mina-de-esmeraldas" element={<GameEsmeraldasPage />} />
+          <Route path="/juegos/golosa" element={<GameGolosaPage />} />
+          <Route path="/juegos/hidroelectrica" element={<GameHidroelectricaPage />} />
+          <Route path="/juegos/salto-de-lazo" element={<GameLazoPage />} />
+          <Route path="/juegos/penaltis" element={<GamePenaltisPage />} />
+          <Route path="/juegos/plaza-de-mercado" element={<GamePlazaPage />} />
+          <Route path="/juegos/puente" element={<GamePuentePage />} />
+          <Route path="/juegos/programa-el-robot" element={<GameRobotPage />} />
+          <Route path="/juegos/rompe-la-olla" element={<GameRompaOllaPage />} />
+          <Route path="/juegos/rosco" element={<GameRoscoPage />} />
+          <Route path="/juegos/sancocho" element={<GameSancochoPage />} />
+          <Route path="/juegos/silleta" element={<GameSilletaPage />} />
+          <Route path="/juegos/tira-y-afloja" element={<GameTiraAflojaPage />} />
+          <Route path="/juegos/trompo" element={<GameTrompoPage />} />
+          <Route path="/juegos/tuberias" element={<GameTuberiasPage />} />
+          <Route path="/juegos/vara-de-premios" element={<GameVaraPremiosPage />} />
+          <Route path="/juegos/vuelta-en-bicicleta" element={<GameVueltaPage />} />
+          <Route path="/juegos/yermis" element={<GameYermisPage />} />
+          <Route path="/juegos/carrera-de-zancos" element={<GameZancosPage />} />
 
           <Route path="/actividades/seleccion-multiple" element={<ActivityCheckboxPage />} />
           <Route path="/actividades/crucigrama" element={<ActivityCrosswordPage />} />

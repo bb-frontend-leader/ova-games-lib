@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameEscapeRoom } from '@/games/game-escape-room';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -53,6 +54,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GameEscapeRoomPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'escape');
+  const intro = useGameEditor(
+    'Estás encerrado en una sala. Responde para abrir los candados y descubre el código de la puerta.'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -62,6 +66,7 @@ export default function GameEscapeRoomPage() {
     <GamePage
       link="/juegos/escape-room"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -121,7 +126,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameEscapeRoom.Init textInit="Estás encerrado en una sala. Responde para abrir los candados y descubre el código de la puerta." />
+            <GameEscapeRoom.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

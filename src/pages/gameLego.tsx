@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameLego } from '@/games/game-lego';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -28,6 +29,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameLegoPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'lego');
+  const intro = useGameEditor('Elige la pieza con la respuesta correcta y complétala para terminar el modelo.');
   const [item] = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -37,6 +39,7 @@ export default function GameLegoPage() {
     <GamePage
       link="/juegos/construye-la-respuesta"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -89,7 +92,7 @@ C) Madrid`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameLego.Init textInit="Elige la pieza con la respuesta correcta y complétala para terminar el modelo." />
+            <GameLego.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

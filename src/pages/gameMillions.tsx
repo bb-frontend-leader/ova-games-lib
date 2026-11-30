@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameMilions } from '@/games/game-millions';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -55,11 +56,13 @@ export default function GameMillionsPage() {
   const [solved, setSolved] = useState<number[]>([]);
   const [finished, setFinished] = useState(false);
   const [round, setRound] = useState(0);
+  const intro = useGameEditor('Responda bien y sume un millón por cada acierto: ¿cuánto dinero te llevará?');
 
   // Con preguntas nuevas el concurso empieza de cero.
-  const [seenVersion, setSeenVersion] = useState(editor.version);
-  if (seenVersion !== editor.version) {
-    setSeenVersion(editor.version);
+  const run = editor.version + intro.version; // Cambia cada vez que el juego se reinicia
+  const [seenRun, setSeenRun] = useState(run);
+  if (seenRun !== run) {
+    setSeenRun(run);
     setCurrent(0);
     setMoney(0);
     setSolved([]);
@@ -86,6 +89,7 @@ export default function GameMillionsPage() {
     <GamePage
       link="/juegos/quien-quiere-ser-millonario"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -144,7 +148,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameMilions.Init textInit="Responde bien y suma un millón por cada acierto: ¿cuánto dinero te llevarás?" />
+            <GameMilions.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 import type { GameEditor } from '@/hooks';
 import { useGameEditor } from '@/hooks';
 
@@ -45,7 +47,11 @@ export type QuestionsEditorState = GameEditor<EditableQuestion[]> & {
 /** Estado del editor de un juego de preguntas y respuestas: `questions` es lo que debe recibir el juego. */
 export function useQuestionsEditor(defaults: EditableQuestion[], idPrefix: string): QuestionsEditorState {
   const editor = useGameEditor(defaults);
-  const questions = editor.content.map((item, index) => ({ ...item, id: item.id ?? `${idPrefix}-${index + 1}` }));
+  // Memorizadas: hay juegos que necesitan recibir la misma lista mientras se juega.
+  const questions = useMemo(
+    () => editor.content.map((item, index) => ({ ...item, id: item.id ?? `${idPrefix}-${index + 1}` })),
+    [editor.content, idPrefix]
+  );
 
   return { ...editor, questions };
 }

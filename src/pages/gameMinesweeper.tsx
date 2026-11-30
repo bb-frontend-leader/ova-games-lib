@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameMinesweeper } from '@/games/game-minesweeper';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -71,6 +72,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameMinesweeperPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'mines');
+  const intro = useGameEditor('Abre las casillas seguras respondiendo bien y deduce dónde están las minas.');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -80,6 +82,7 @@ export default function GameMinesweeperPage() {
     <GamePage
       link="/juegos/buscaminas"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -136,7 +139,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameMinesweeper.Init textInit="Abre las casillas seguras respondiendo bien y deduce dónde están las minas." />
+            <GameMinesweeper.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

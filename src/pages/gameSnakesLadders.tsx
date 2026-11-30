@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameSnakesLadders } from '@/games/game-snakes-ladders';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameSnakesLaddersPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'snakes');
+  const intro = useGameEditor('Responde bien para lanzar el dado, sube por las escaleras y llega a la meta.');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +73,7 @@ export default function GameSnakesLaddersPage() {
     <GamePage
       link="/juegos/serpientes-y-escaleras"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -126,7 +129,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameSnakesLadders.Init textInit="Responde bien para lanzar el dado, sube por las escaleras y llega a la meta." />
+            <GameSnakesLadders.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

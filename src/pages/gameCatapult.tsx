@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameCatapult } from '@/games/game-catapult';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameCatapultPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'catapult');
+  const intro = useGameEditor('Responde bien para ganar piedras, apunta la catapulta y derriba la torre enemiga.');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +73,7 @@ export default function GameCatapultPage() {
     <GamePage
       link="/juegos/catapulta"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -126,7 +129,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameCatapult.Init textInit="Responde bien para ganar piedras, apunta la catapulta y derriba la torre enemiga." />
+            <GameCatapult.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

@@ -13,7 +13,7 @@ Cada juego tiene su **demo en vivo** 🕹️ y una explicación clara de cómo f
 
 | Tipo               | Cuántos | Cómo son                                         |
 | ------------------ | ------- | ------------------------------------------------ |
-| 🎮 **Juegos**      | 33      | Con ambientación, puntos y animaciones           |
+| 🎮 **Juegos**      | 64      | Con ambientación, puntos y animaciones           |
 | 📝 **Actividades** | 11      | Sobrias, para practicar y comprobar un contenido |
 
 En la página de inicio se puede 🔎 buscar por texto y filtrar por tipo y por categoría.
@@ -51,7 +51,6 @@ npm run dev
 | ❓ Preguntas | 🧠 Desafía tu Conocimiento              | `/juegos/desafio-de-conocimiento`     |
 | ❓ Preguntas | 🏎️ Carrera del Conocimiento             | `/juegos/carrera`                     |
 | ❓ Preguntas | 🚀 Misión Espacial                      | `/juegos/mision-espacial`             |
-| ❓ Preguntas | 🤔 ¿Cuál Prefieres?                     | `/juegos/cual-prefieres`              |
 | ❓ Preguntas | 🎰 Apuesta Inteligente                  | `/juegos/apuesta-inteligente`         |
 | ❓ Preguntas | 🛑 Paradas del Saber                    | `/juegos/paradas-del-saber`           |
 | ❓ Preguntas | 🎡 La Ruleta del Saber                  | `/juegos/ruleta`                      |
@@ -75,9 +74,41 @@ npm run dev
 | ❓ Preguntas | 🐍 Serpientes y Escaleras del Saber     | `/juegos/serpientes-y-escaleras`      |
 | ❓ Preguntas | 🥏 Tejo del Saber                       | `/juegos/tejo`                        |
 | ❓ Preguntas | 🗺️ Mapa del Tesoro                      | `/juegos/mapa-del-tesoro`             |
+| ❓ Preguntas | 🐎 Carrera de Argollas                  | `/juegos/carrera-de-argollas`         |
+| ❓ Preguntas | 🦜 Avistamiento de Aves                 | `/juegos/avistamiento-de-aves`        |
+| ❓ Preguntas | 🟤 Los Buñuelos del Saber               | `/juegos/bunuelos`                    |
+| ❓ Preguntas | 🔮 Las Canicas                          | `/juegos/canicas`                     |
+| ❓ Preguntas | 🎭 El Carnaval                          | `/juegos/carnaval`                    |
+| ❓ Preguntas | 🪀 La Coca (Balero)                     | `/juegos/coca`                        |
+| ❓ Preguntas | 🛰️ El Cohete                            | `/juegos/cohete`                      |
+| ❓ Preguntas | ☕ Cosecha Cafetera                     | `/juegos/cosecha-cafetera`            |
+| ❓ Preguntas | 🥄 Cuchara y Huevo                      | `/juegos/cuchara-y-huevo`             |
+| ❓ Preguntas | 🦘 Carrera de Encostalados              | `/juegos/carrera-de-encostalados`     |
+| ❓ Preguntas | ⚙️ Los Engranajes                       | `/juegos/engranajes`                  |
+| ❓ Preguntas | 💎 La Mina de Esmeraldas                | `/juegos/mina-de-esmeraldas`          |
+| ❓ Preguntas | 🔢 La Golosa                            | `/juegos/golosa`                      |
+| ❓ Preguntas | 💡 La Hidroeléctrica                    | `/juegos/hidroelectrica`              |
+| ❓ Preguntas | 🪢 Salto de Lazo                        | `/juegos/salto-de-lazo`               |
+| ❓ Preguntas | ⚽ Tanda de Penaltis                    | `/juegos/penaltis`                    |
+| ❓ Preguntas | 🌉 El Puente                            | `/juegos/puente`                      |
+| ❓ Preguntas | 🤖 Programa el Robot                    | `/juegos/programa-el-robot`           |
+| ❓ Preguntas | 🍬 Rompe la Olla                        | `/juegos/rompe-la-olla`               |
+| ❓ Preguntas | 🍲 El Sancocho de Río                   | `/juegos/sancocho`                    |
+| ❓ Preguntas | 💪 Tira y Afloja                        | `/juegos/tira-y-afloja`               |
+| ❓ Preguntas | 🌀 El Trompo                            | `/juegos/trompo`                      |
+| ❓ Preguntas | 🚰 Tuberías del Saber                   | `/juegos/tuberias`                    |
+| ❓ Preguntas | 🎁 Vara de Premios                      | `/juegos/vara-de-premios`             |
+| ❓ Preguntas | 🚴 La Vuelta en Bicicleta               | `/juegos/vuelta-en-bicicleta`         |
+| ❓ Preguntas | 🥎 Yermis                               | `/juegos/yermis`                      |
 | 🔤 Palabras  | 🎈 Globos de Palabras: Ordena y Aprende | `/juegos/globos`                      |
 | 🔤 Palabras  | 🤿 Rescate Submarino de Letras          | `/juegos/rescate-submarino`           |
 | 🔤 Palabras  | 🎣 Pesca Correcta                       | `/juegos/pesca`                       |
+| 🔤 Palabras  | 🔤 El Rosco                             | `/juegos/rosco`                       |
+| 🧩 Organizar | 🚌 La Chiva                             | `/juegos/chiva`                       |
+| 🧩 Organizar | 🔗 Dominó de Conceptos                  | `/juegos/domino`                      |
+| 🧩 Organizar | 🧺 Plaza de Mercado                     | `/juegos/plaza-de-mercado`            |
+| 🧩 Organizar | 🌸 La Silleta                           | `/juegos/silleta`                     |
+| 🧩 Organizar | 🪜 Carrera de Zancos                    | `/juegos/carrera-de-zancos`           |
 | 🃏 Memoria   | 🧩 Desafío de Memoria                   | `/juegos/memoria`                     |
 
 ### 📝 Actividades
@@ -138,6 +169,8 @@ Sirve igual para juegos y actividades; la diferencia es el prefijo de la ruta (`
 
 👋 Si el juego tiene pantalla de inicio (`.Init`), póngala en su propia sección: un `Panel` con una `Panel.Section` para `Init` y otra para el juego (mire cualquier página de `src/pages/game*.tsx`).
 
+✏️ Para que el docente pueda cambiar el mensaje de esa pantalla, declárelo con `const intro = useGameEditor('Mensaje…')`, pase `intro={intro}` a `GamePage` y `textInit={intro.content}` al `Init`. Si la página guarda el avance de la partida, reinícielo también cuando cambie `intro.version`.
+
 ## 📥 Traer un juego nuevo del core
 
 ¿Salió un juego nuevo en `625-OVAs-2027/core` (carpeta `components/games`)? Se copia a mano:
@@ -150,7 +183,7 @@ Sirve igual para juegos y actividades; la diferencia es el prefijo de la ruta (`
 6. ➕ Siga los pasos de «Agregar un juego al catálogo».
 7. ✅ Compruebe con `npx prettier --check src`, `npx eslint src`, `npx tsc -b` y `npm run build`.
 
-🚫 Del core no están en la galería: `game-phrase-and-image` (se excluyó a propósito) y `game-circular-quiz` (aún no se ha traído).
+🚫 Del core no están en la galería: `game-phrase-and-image` y `game-this-or-that` (se excluyeron a propósito) y `game-circular-quiz` (aún no se ha traído).
 
 🔄 Cuando el core mejora un juego que ya tenemos (por ejemplo, el diseño para pantallas angostas), se copian a mano solo los archivos que cambiaron y se repiten los ajustes de arriba.
 

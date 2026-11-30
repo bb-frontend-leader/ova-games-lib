@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameTejo } from '@/games/game-tejo';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GameTejoPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'tejo');
+  const intro = useGameEditor(
+    'Responde bien para ganar tejos y lánzalos a la caja de arcilla: ¡embocina y revienta las mechas!'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +75,7 @@ export default function GameTejoPage() {
     <GamePage
       link="/juegos/tejo"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -125,7 +130,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameTejo.Init textInit="Responde bien para ganar tejos y lánzalos a la caja de arcilla: ¡embocina y revienta las mechas!" />
+            <GameTejo.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

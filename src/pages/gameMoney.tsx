@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameMoney } from '@/games/game-money';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -27,6 +28,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameMoneyPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'money');
+  const intro = useGameEditor('Responde bien y el banquero avaro abrirá su caja fuerte.');
   const [item] = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -36,6 +38,7 @@ export default function GameMoneyPage() {
     <GamePage
       link="/juegos/elige-y-gana"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -93,7 +96,7 @@ C) Madrid`}</pre>
         <Panel.Section>
           <Stage center>
             <p className="u-font-bold">Bienvenido a la caja fuerte. Convence al banquero de soltar su dinero.</p>
-            <GameMoney.Init textInit="Responde bien y el banquero avaro abrirá su caja fuerte." />
+            <GameMoney.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

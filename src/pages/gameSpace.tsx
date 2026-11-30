@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameSpace } from '@/games/game-space';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -31,11 +32,13 @@ export default function GameSpacePage() {
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
   const [lastQuestion, setLastQuestion] = useState(0);
+  const intro = useGameEditor('¡Hola, viajero! Responde bien y llegaremos a nuestro destino.');
 
   // Con preguntas nuevas se descarta el modal que estuviera abierto.
-  const [seenVersion, setSeenVersion] = useState(editor.version);
-  if (seenVersion !== editor.version) {
-    setSeenVersion(editor.version);
+  const run = editor.version + intro.version; // Cambia cada vez que el juego se reinicia
+  const [seenRun, setSeenRun] = useState(run);
+  if (seenRun !== run) {
+    setSeenRun(run);
     setFeedback(null);
     setLastQuestion(0);
   }
@@ -51,6 +54,7 @@ export default function GameSpacePage() {
     <GamePage
       link="/juegos/mision-espacial"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -102,7 +106,7 @@ D) Marte`}</pre>
         <Panel.Section>
           <Stage center>
             <p className="u-font-bold">Bienvenido a bordo. Prepárate para la misión galáctica.</p>
-            <GameSpace.Init universeType="1" textInit="¡Hola, viajero! Responde bien y llegaremos a nuestro destino." />
+            <GameSpace.Init universeType="1" textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

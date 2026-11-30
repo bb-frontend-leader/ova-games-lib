@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { StopCard } from '@/games/game-stop-card';
+import { useGameEditor } from '@/hooks';
 
 // Una pregunta por parada. La página antepone el nombre de la parada a cada enunciado.
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
@@ -77,6 +78,9 @@ const LIMITS: QuestionLimits = {
 export default function GameStopCardPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'stop');
   const QUESTIONS = editor.questions;
+  const intro = useGameEditor(
+    `En la ruta encontrarás ${QUESTIONS.length} paradas y, en cada una, una pregunta con una sola respuesta correcta. Tu objetivo es llegar a la meta: una playa de la costa colombiana.`
+  );
   const [feedback, setFeedback] = useState<ResultState>(null);
 
   const handleResult = ({ result }: { result: boolean }) => setFeedback(result ? 'success' : 'wrong');
@@ -85,6 +89,7 @@ export default function GameStopCardPage() {
     <GamePage
       link="/juegos/paradas-del-saber"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -145,9 +150,7 @@ Pregunta 2: ...`}</pre>
         <StopCard questionCount={QUESTIONS.length}>
           <Panel.Section>
             <Stage center>
-              <StopCard.Init
-                textInitial={`En la ruta encontrarás ${QUESTIONS.length} paradas y, en cada una, una pregunta con una sola respuesta correcta. Tu objetivo es llegar a la meta: una playa de la costa colombiana.`}
-              />
+              <StopCard.Init textInitial={intro.content} />
             </Stage>
           </Panel.Section>
 

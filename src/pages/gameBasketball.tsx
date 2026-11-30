@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameBasketball } from '@/games/game-basketball';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_SHOTS: EditableQuestion[] = [
   {
@@ -45,13 +46,15 @@ const LIMITS: QuestionLimits = {
 export default function GameBasketballPage() {
   const editor = useQuestionsEditor(DEFAULT_SHOTS, 's');
   const SHOTS = editor.questions;
+  const intro = useGameEditor('Encesta el balón en la canasta con la respuesta correcta y suma puntos con tu racha.');
   const [feedback, setFeedback] = useState<ResultState>(null);
   const [current, setCurrent] = useState(0);
 
   // Con preguntas nuevas el partido empieza de cero.
-  const [seenVersion, setSeenVersion] = useState(editor.version);
-  if (seenVersion !== editor.version) {
-    setSeenVersion(editor.version);
+  const run = editor.version + intro.version; // Cambia cada vez que el juego se reinicia
+  const [seenRun, setSeenRun] = useState(run);
+  if (seenRun !== run) {
+    setSeenRun(run);
     setCurrent(0);
     setFeedback(null);
   }
@@ -65,6 +68,7 @@ export default function GameBasketballPage() {
     <GamePage
       link="/juegos/baloncesto"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -122,9 +126,7 @@ Pregunta 2: ...`}</pre>
         <GameBasketball onResult={handleResult}>
           <Panel.Section>
             <Stage center>
-              <p className="u-font-bold">
-                Encesta el balón en la canasta con la respuesta correcta y suma puntos con tu racha.
-              </p>
+              <p className="u-font-bold">{intro.content}</p>
               <GameBasketball.Init section={1} />
             </Stage>
           </Panel.Section>

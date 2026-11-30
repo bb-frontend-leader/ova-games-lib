@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameRoulette } from '@/games/game-roulette';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -78,6 +79,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GameRoulettePage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'roulette');
+  const intro = useGameEditor(
+    'Gira la ruleta y responde la pregunta que te toque. ¡Los comodines y las rachas suman puntos!'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -87,6 +91,7 @@ export default function GameRoulettePage() {
     <GamePage
       link="/juegos/ruleta"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -146,7 +151,7 @@ Pregunta 2 — Tema: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameRoulette.Init textInit="Gira la ruleta y responde la pregunta que te toque. ¡Los comodines y las rachas suman puntos!" />
+            <GameRoulette.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

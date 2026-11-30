@@ -1,0 +1,964 @@
+/* Rompa la olla: el patio de la finca arriba y la pregunta debajo, sobre un fondo de fiesta color mora */
+
+.olla,
+.init {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  color: #2f1708;
+  background: repeating-linear-gradient(135deg, transparent 0 1.6rem, rgb(255 255 255 / 0.06) 1.6rem 2.2rem),
+    linear-gradient(165deg, #9d174f, #4a0a29 85%);
+  border-radius: 1.25rem;
+  container-type: inline-size;
+}
+
+.olla {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: left;
+}
+
+/* Escenario: marcador y patio en un mismo marco */
+.screen {
+  overflow: hidden;
+  background: #3d0821;
+  border: 3px solid #ffd34d;
+  border-radius: 1rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+}
+
+.hud-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'icon label'
+    'icon value';
+  column-gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0.7rem;
+}
+
+.hud-icon {
+  grid-area: icon;
+  font-size: 1.4rem;
+  color: #ffd34d;
+}
+
+.hud-item[data-id='candies'] .hud-icon {
+  color: #ff9ec2;
+}
+
+.hud-item[data-id='questions'] .hud-icon {
+  color: #ffb27d;
+}
+
+.hud-item[data-id='run'] .hud-icon {
+  color: #9fe3ff;
+}
+
+.hud-label {
+  grid-area: label;
+  font-size: 0.75rem;
+  line-height: 1.1;
+  color: #ffdce9;
+}
+
+.hud-value {
+  grid-area: value;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffe08a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* El patio */
+.stage {
+  /* Al acercarlo para ver los palazos queda por debajo de la barra superior de la página */
+  scroll-margin-block: 4.5rem 0.5rem;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 280;
+  border-top: 3px solid #ffd34d;
+}
+
+.scene[data-narrow] {
+  aspect-ratio: 400 / 280;
+}
+
+.olla[data-phase='aim'] .pot {
+  cursor: pointer;
+}
+
+/* El giro de cada olla es sobre el nudo de su cuerda */
+.swing,
+.sway {
+  transform-origin: 0 -62px;
+}
+
+/* Consola */
+.console {
+  display: grid;
+  min-width: 0;
+}
+
+.card {
+  --ghost-ink: #2f1708;
+
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.8rem 1rem 1rem;
+  color: #2f1708;
+  background: #fff9ec;
+  border-radius: 1rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.card[data-summary] {
+  justify-items: center;
+  text-align: center;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.tag {
+  padding: 0.2rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: #8a3a14;
+  border-radius: 999px;
+}
+
+.leg {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #66503f;
+}
+
+.question {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: inherit;
+  text-align: center;
+  background: #ffffff;
+  border: 2px dashed #b8702f;
+  border-radius: 0.8rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #66503f;
+  text-align: center;
+}
+
+/* Una opción por olla, con el mismo número */
+.options {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.4rem 0.65rem;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #2f1708;
+  text-align: left;
+  background: #ffffff;
+  border: 2px solid #8a3a14;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.25rem 0 #8a3a14;
+  cursor: pointer;
+}
+
+.option:hover:not([aria-disabled='true'], [aria-pressed='true']) {
+  background: #ffeede;
+}
+
+.option[aria-pressed='true'] {
+  background: #ffe3ee;
+  border-color: #a80f4c;
+  box-shadow:
+    0 0.25rem 0 #a80f4c,
+    inset 0 0 0 2px #a80f4c;
+}
+
+.option[aria-disabled='true'] {
+  cursor: default;
+}
+
+.option:focus-visible {
+  outline: 3px solid #2f1708;
+  outline-offset: 3px;
+}
+
+.number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: #8a3a14;
+  border-radius: 50%;
+}
+
+.option[aria-pressed='true'] .number {
+  background: #a80f4c;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.box {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.15rem;
+  color: #ffffff;
+  border: 2px solid #8a3a14;
+  border-radius: 0.4rem;
+}
+
+.box svg {
+  visibility: hidden;
+}
+
+.option[aria-pressed='true'] .box {
+  background: #a80f4c;
+  border-color: #a80f4c;
+}
+
+.option[aria-pressed='true'] .box svg {
+  visibility: visible;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 0.15rem;
+}
+
+.tools .btn {
+  padding-block: 0.5rem;
+}
+
+.meter {
+  flex: 1 1 10rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #66503f;
+}
+
+/* Resultado de una respuesta o de una ronda */
+.verdict {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 1rem;
+  color: #0b3252;
+  background: #e2f2fd;
+  border-left: 0.4rem solid #17679c;
+  border-radius: 0.5rem;
+}
+
+.verdict[data-ok] {
+  color: #06301a;
+  background: #dcf3e2;
+  border-left-color: #146c33;
+}
+
+.verdict-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.verdict-title svg,
+.perk svg {
+  flex: none;
+}
+
+.points {
+  flex: none;
+  margin-left: auto;
+  padding: 0.05rem 0.7rem;
+  font-weight: 900;
+  color: #ffe08a;
+  background: #2f1708;
+  border-radius: 999px;
+}
+
+.quote {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.results {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Lo que cayó de las ollas */
+.spilled {
+  min-width: 0;
+  padding: 0.45rem 0.7rem;
+  color: #2f1708;
+  background: #ffffff;
+  border: 2px solid #146c33;
+  border-radius: 0.6rem;
+}
+
+.spilled[data-kind='empty'] {
+  border: 2px dashed #17679c;
+}
+
+.spilled p {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.spilled ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.4;
+}
+
+.verdict-text {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.perk {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  font-weight: 800;
+}
+
+.answered {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  text-align: left;
+}
+
+.answered > div {
+  padding: 0.35rem 0.65rem;
+  color: #2f1708;
+  background: #ffffff;
+  border: 1px solid #dcc3ac;
+  border-radius: 0.5rem;
+}
+
+.answered dt {
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.answered dd {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.answered small {
+  display: block;
+  font-size: 0.85rem;
+  color: #66503f;
+}
+
+/* Botones */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.card[data-summary] .actions {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.3rem;
+  font: inherit;
+  font-weight: 800;
+  color: #2f1708;
+  background: #ffd34d;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 0.25rem 0 #9a6f00;
+  cursor: pointer;
+}
+
+.btn:hover:not([aria-disabled='true']) {
+  filter: brightness(1.07);
+}
+
+.btn:active:not([aria-disabled='true']) {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.05rem 0 #9a6f00;
+}
+
+.btn[aria-disabled='true'] {
+  color: #66503f;
+  background: #efe3d3;
+  box-shadow: none;
+  cursor: default;
+}
+
+.btn[data-variant='ghost'] {
+  color: var(--ghost-ink, #ffffff);
+  background: transparent;
+  border-color: currentcolor;
+  box-shadow: none;
+}
+
+.btn[data-variant='ghost'][aria-disabled='true'] {
+  color: #66503f;
+  border-style: dashed;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #2f1708;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px #fff9ec;
+}
+
+/* Cierre */
+.medal {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.6rem;
+  color: #6b4200;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc928 55%, #d68a00);
+  border-radius: 50%;
+  box-shadow: 0 0.25rem 0 #a56a00;
+}
+
+.medal[data-rank='2'] {
+  color: #37474f;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8dc 55%, #90a4ae);
+  box-shadow: 0 0.25rem 0 #607d8b;
+}
+
+.medal[data-rank='3'] {
+  color: #4e2506;
+  background: radial-gradient(circle at 35% 30%, #ffe0c2, #d8935a 55%, #a05a22);
+  box-shadow: 0 0.25rem 0 #7a3f12;
+}
+
+.medal[data-rank='4'] {
+  color: #0d2f52;
+  background: radial-gradient(circle at 35% 30%, #d7efff, #7cc4ff 55%, #2a6fb0);
+  box-shadow: 0 0.25rem 0 #1b4f80;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #66503f;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.summary-title:focus-visible,
+.rules-title:focus-visible {
+  outline: 3px solid #2f1708;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.summary-text {
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem;
+  background: #ffffff;
+  border: 2px solid #dcc3ac;
+  border-radius: 0.75rem;
+}
+
+.stat dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #66503f;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.review {
+  width: 100%;
+  text-align: left;
+}
+
+.review summary {
+  padding: 0.5rem 0;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.review summary:focus-visible {
+  outline: 3px solid #2f1708;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.review-round {
+  margin-top: 0.75rem;
+}
+
+.review-title {
+  margin: 0 0 0.35rem;
+  font-weight: 900;
+}
+
+/* Efectos */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--fx-color);
+}
+
+/* Inicio */
+.init-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.init {
+  display: grid;
+  place-items: center;
+  min-height: 42rem;
+  padding: 2rem 1rem 1.5rem;
+  text-align: center;
+}
+
+/* El fondo es propio del juego (olla-init-bg): cielo, festones y el patio */
+.init-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#8fd3f9, #dff3ff 65%);
+  border: 0.6rem solid #4a0a29;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.init-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.4rem;
+}
+
+.init-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 38%;
+}
+
+.init-content {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: min(100%, 40rem);
+}
+
+.init-title {
+  margin: 2.5rem 0 0;
+  padding: 0.15em 0.6em 0.25em;
+  font-size: clamp(1.6rem, 7cqw, 2.8rem);
+  line-height: 1.1;
+  color: #ffe08a;
+  background: #6d0e39;
+  border: 0.2rem solid #ffd34d;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.35);
+}
+
+.init-text {
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  background: #ffffff;
+  border-radius: 0.75rem;
+}
+
+/* La comparsa va abajo, apoyada en el patio */
+.init-content[data-welcome] {
+  align-self: end;
+}
+
+.showcase {
+  width: min(88%, 20rem);
+  height: auto;
+}
+
+.init-content > .btn {
+  padding-inline: 2.5rem;
+  font-size: 1.15rem;
+}
+
+.rules {
+  --ghost-ink: #2f1708;
+
+  display: grid;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  text-align: left;
+  color: #2f1708;
+  background: #fff9ec;
+  border-radius: 1rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.35);
+}
+
+.rules-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: inherit;
+}
+
+.rules-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.4;
+}
+
+/* Movimiento: solo si el sistema lo permite y el estudiante no detuvo las animaciones */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-stop-animations='true']) {
+    .olla[data-phase='aim'] .swing {
+      animation: sway 1.8s ease-in-out infinite alternate;
+    }
+
+    /* Las marcadas se mecen más */
+    .olla[data-phase='aim'] .swing[data-picked] {
+      --angle: 7deg;
+
+      animation-duration: 0.65s;
+    }
+
+    .olla .pot:nth-of-type(even) .swing {
+      animation-delay: -0.9s;
+    }
+
+    .sway {
+      --angle: 5deg;
+
+      animation: sway 1.4s ease-in-out infinite alternate;
+    }
+
+    .bounce {
+      animation: hop 0.6s ease-in-out infinite alternate;
+    }
+
+    .option {
+      transition:
+        box-shadow 0.15s,
+        background-color 0.15s;
+    }
+
+    .option[aria-pressed='true'] .box svg {
+      animation: pop 0.3s ease-out;
+    }
+
+    .question,
+    .verdict {
+      animation: rise 0.35s ease-out both;
+    }
+
+    .init-content {
+      animation: rise 0.5s ease-out both;
+    }
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: calc(var(--angle, 2deg) * -1);
+  }
+
+  to {
+    rotate: var(--angle, 2deg);
+  }
+}
+
+@keyframes hop {
+  to {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes pop {
+  50% {
+    scale: 1.35;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.7rem;
+  }
+}
+
+/* Pantalla ancha */
+@container (min-width: 38rem) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .verdict .answered {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .olla {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+/* El resto se ajusta al ancho del juego (no al de la ventana): el panel que lo contiene puede ser más estrecho que ella */
+@container (max-width: 29.99rem) {
+  .hud {
+    gap: 0.25rem;
+    padding: 0.35rem;
+  }
+
+  .hud-item {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'label'
+      'value';
+    justify-items: center;
+    padding: 0.2rem 0.1rem;
+    text-align: center;
+  }
+
+  .hud-icon {
+    display: none;
+  }
+
+  .hud-label {
+    font-size: 0.65rem;
+  }
+
+  .hud-value {
+    font-size: 0.9rem;
+  }
+
+  .card,
+  .rules {
+    padding: 0.8rem 0.6rem;
+  }
+
+  .question {
+    font-size: 0.98rem;
+  }
+
+  .hint {
+    font-size: 0.8rem;
+  }
+
+  .options {
+    gap: 0.5rem;
+  }
+
+  .option {
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.45rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .number {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .box {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .meter {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .tools {
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .tools .btn {
+    flex: 1 1 auto;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .verdict {
+    padding: 0.6rem 0.65rem;
+  }
+
+  .verdict-title {
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0.9rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .card,
+  .rules,
+  .question,
+  .tag,
+  .option,
+  .verdict,
+  .spilled,
+  .btn,
+  .hud-item {
+    border: 2px solid ButtonText;
+  }
+
+  .option[aria-pressed='true'] {
+    border: 5px solid Highlight;
+  }
+
+  .box {
+    border-color: ButtonText;
+  }
+
+  .option:focus-visible,
+  .btn:focus-visible {
+    outline-color: Highlight;
+  }
+}

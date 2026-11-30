@@ -44,6 +44,7 @@ const CONFIG: FieldsConfig = {
 
 export default function GameLoteriaPage() {
   const editor = useGameEditor(DEFAULT_CARDS);
+  const intro = useGameEditor('Escucha la pista del cantor y marca en tu tabla la carta que la responde.');
   const QUESTIONS: LoteriaQuestion[] = editor.content.map((item, index) => ({
     id: `loteria-${index + 1}`,
     question: item.hint,
@@ -57,6 +58,7 @@ export default function GameLoteriaPage() {
     <GamePage
       link="/juegos/loteria"
       editor={editor}
+      intro={intro}
       editorNoun="pistas"
       editorDialog={<FieldsEditor editor={editor} config={CONFIG} />}
       description={
@@ -111,7 +113,7 @@ Pista 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameLoteria.Init textInit="Escucha la pista del cantor y marca en tu tabla la carta que la responde." />
+            <GameLoteria.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

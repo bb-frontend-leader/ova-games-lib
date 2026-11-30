@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GamePlinko } from '@/games/game-plinko';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GamePlinkoPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'plinko');
+  const intro = useGameEditor(
+    'Responde bien para ganar fichas, suéltalas sobre los clavos y consigue los premios más altos.'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +75,7 @@ export default function GamePlinkoPage() {
     <GamePage
       link="/juegos/plinko"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -125,7 +130,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GamePlinko.Init textInit="Responde bien para ganar fichas, suéltalas sobre los clavos y consigue los premios más altos." />
+            <GamePlinko.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameMountainClimb } from '@/games/game-mountain-climb';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -71,6 +72,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameMountainClimbPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'mountain');
+  const intro = useGameEditor('Responde bien para subir el sendero, descansa en los campamentos y llega a la cumbre.');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -80,6 +82,7 @@ export default function GameMountainClimbPage() {
     <GamePage
       link="/juegos/escalada"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -135,7 +138,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameMountainClimb.Init textInit="Responde bien para subir el sendero, descansa en los campamentos y llega a la cumbre." />
+            <GameMountainClimb.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

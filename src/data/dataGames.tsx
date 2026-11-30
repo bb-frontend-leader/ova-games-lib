@@ -1,5 +1,5 @@
 export type GameKind = 'game' | 'activity';
-export type GameCategory = 'questions' | 'words' | 'memory' | 'select' | 'complete' | 'relate';
+export type GameCategory = 'questions' | 'words' | 'organize' | 'memory' | 'select' | 'complete' | 'relate';
 
 export interface Game {
   /** Ruta de la página. */
@@ -27,6 +27,7 @@ export const kinds: { id: GameKind; label: string; singular: string; hint: strin
 export const categories: { id: GameCategory; kind: GameKind; label: string; hint: string }[] = [
   { id: 'questions', kind: 'game', label: 'Preguntas', hint: 'El estudiante elige la respuesta correcta' },
   { id: 'words', kind: 'game', label: 'Palabras', hint: 'El estudiante arma frases o palabras' },
+  { id: 'organize', kind: 'game', label: 'Organizar', hint: 'El estudiante relaciona, clasifica u ordena' },
   { id: 'memory', kind: 'game', label: 'Memoria', hint: 'El estudiante descubre y empareja cartas' },
   { id: 'select', kind: 'activity', label: 'Selección', hint: 'El estudiante marca o elige la respuesta' },
   { id: 'complete', kind: 'activity', label: 'Completar', hint: 'El estudiante escribe la respuesta' },
@@ -101,15 +102,6 @@ export const games: Game[] = [
     description: 'Prepárate para despegar, supera cada desafío y conquista el espacio con tu conocimiento.',
     url: 'assets/images/imgsGames/space.png',
     alt: 'Astronauta en el espacio con opciones de respuesta',
-    category: 'questions'
-  },
-  {
-    link: '/juegos/cual-prefieres',
-    kind: 'game',
-    title: '¿Cuál Prefieres?',
-    description: 'Analiza las opciones y elige con seguridad… solo una es la correcta.',
-    url: 'assets/images/imgsGames/thisOrThat.png',
-    alt: 'Dos opciones de respuesta para una pregunta',
     category: 'questions'
   },
   {
@@ -337,6 +329,294 @@ export const games: Game[] = [
     url: 'assets/images/imgsGames/escapeRoom.png',
     alt: 'Sala con objetos con candado y una puerta con código',
     category: 'questions'
+  },
+  {
+    link: '/juegos/carrera-de-argollas',
+    kind: 'game',
+    title: 'Carrera de Argollas',
+    description: 'Cada respuesta cuelga como una argolla: elige la correcta y atrápala a caballo.',
+    url: 'assets/images/imgsGames/argollas.png',
+    alt: 'Jinete a caballo frente a argollas colgantes',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/avistamiento-de-aves',
+    kind: 'game',
+    title: 'Avistamiento de Aves',
+    description: 'Cada acierto da una foto: apunta, enfoca y completa el álbum de aves.',
+    url: 'assets/images/imgsGames/aves.png',
+    alt: 'Selva con aves asomadas entre las hojas y un álbum de fotos',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/bunuelos',
+    kind: 'game',
+    title: 'Los Buñuelos del Saber',
+    description: 'Cada acierto echa una tanda a la paila: saca los buñuelos en su punto.',
+    url: 'assets/images/imgsGames/bunuelos.png',
+    alt: 'Paila con buñuelos dorándose sobre el fogón',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/canicas',
+    kind: 'game',
+    title: 'Las Canicas',
+    description: 'Cada acierto da un tiro: apunta, gradúa la fuerza y saca canicas del ruedo.',
+    url: 'assets/images/imgsGames/canicas.png',
+    alt: 'Patio con un ruedo lleno de canicas de colores',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/carnaval',
+    kind: 'game',
+    title: 'El Carnaval',
+    description: 'Cada acierto da brochazos para pintar tu carroza antes del desfile.',
+    url: 'assets/images/imgsGames/carnaval.png',
+    alt: 'Carroza de carnaval a medio pintar',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/chiva',
+    kind: 'game',
+    title: 'La Chiva',
+    description: 'Ordena los pasos de cada secuencia y lleva la chiva de pueblo en pueblo.',
+    url: 'assets/images/imgsGames/chiva.png',
+    alt: 'Chiva de colores recorriendo una carretera de montaña',
+    category: 'organize'
+  },
+  {
+    link: '/juegos/coca',
+    kind: 'game',
+    title: 'La Coca (Balero)',
+    description: 'Cada acierto da un lanzamiento del balero: elige la jugada y encaja la bola.',
+    url: 'assets/images/imgsGames/coca.png',
+    alt: 'Balero de madera con la bola en el aire',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/cohete',
+    kind: 'game',
+    title: 'El Cohete',
+    description: 'Cada acierto da una pieza: arma tu cohete y lánzalo hasta la Luna.',
+    url: 'assets/images/imgsGames/cohete.png',
+    alt: 'Cohete en construcción junto a la torre de lanzamiento',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/cosecha-cafetera',
+    kind: 'game',
+    title: 'Cosecha Cafetera',
+    description: 'Verdadero o falso: lleva los granos maduros al canasto y deja caer los verdes.',
+    url: 'assets/images/imgsGames/cosecha.png',
+    alt: 'Rama de café con granos maduros y un canasto',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/cuchara-y-huevo',
+    kind: 'game',
+    title: 'Cuchara y Huevo',
+    description: 'Verdadero o falso en una carrera: llega a la meta sin tumbar el huevo.',
+    url: 'assets/images/imgsGames/cuchara.png',
+    alt: 'Corredor llevando un huevo en una cuchara',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/domino',
+    kind: 'game',
+    title: 'Dominó de Conceptos',
+    description: 'Une cada concepto con su definición y cierra la cadena del dominó.',
+    url: 'assets/images/imgsGames/domino.png',
+    alt: 'Fichas de dominó con conceptos y definiciones encadenadas',
+    category: 'organize'
+  },
+  {
+    link: '/juegos/carrera-de-encostalados',
+    kind: 'game',
+    title: 'Carrera de Encostalados',
+    description: 'Apuesta el salto, responde y gana la carrera contra dos rivales.',
+    url: 'assets/images/imgsGames/encostalados.png',
+    alt: 'Corredores saltando dentro de costales',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/engranajes',
+    kind: 'game',
+    title: 'Los Engranajes',
+    description: 'Cada acierto da un engranaje: completa la cadena y pon a andar las máquinas.',
+    url: 'assets/images/imgsGames/engranajes.png',
+    alt: 'Máquina con engranajes de bronce encajados',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/mina-de-esmeraldas',
+    kind: 'game',
+    title: 'La Mina de Esmeraldas',
+    description: 'Cada acierto da un golpe de pica: sigue los destellos y halla las esmeraldas.',
+    url: 'assets/images/imgsGames/esmeraldas.png',
+    alt: 'Pared de una mina con rocas que brillan',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/golosa',
+    kind: 'game',
+    title: 'La Golosa',
+    description: 'Sube la golosa saltando solo sobre las casillas con la respuesta correcta.',
+    url: 'assets/images/imgsGames/golosa.png',
+    alt: 'Golosa dibujada con tiza en el piso',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/hidroelectrica',
+    kind: 'game',
+    title: 'La Hidroeléctrica',
+    description: 'Cada acierto da el mando de las compuertas: enciende los barrios sin vaciar el embalse.',
+    url: 'assets/images/imgsGames/hidroelectrica.png',
+    alt: 'Represa con compuertas y barrios iluminados',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/salto-de-lazo',
+    kind: 'game',
+    title: 'Salto de Lazo',
+    description: 'Cada acierto da una tanda de saltos: salta a tiempo sin tropezar.',
+    url: 'assets/images/imgsGames/lazo.png',
+    alt: 'Personaje saltando la cuerda en un patio',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/penaltis',
+    kind: 'game',
+    title: 'Tanda de Penaltis',
+    description: 'Cada acierto da un cobro: lee al arquero y manda el balón al fondo de la red.',
+    url: 'assets/images/imgsGames/penaltis.png',
+    alt: 'Arco de fútbol con el arquero listo para atajar',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/plaza-de-mercado',
+    kind: 'game',
+    title: 'Plaza de Mercado',
+    description: 'Clasifica cada producto y llévalo al puesto que le corresponde.',
+    url: 'assets/images/imgsGames/plaza.png',
+    alt: 'Puestos de una plaza de mercado con productos por clasificar',
+    category: 'organize'
+  },
+  {
+    link: '/juegos/puente',
+    kind: 'game',
+    title: 'El Puente',
+    description: 'Cada acierto da una viga: construye el puente y ponlo a prueba con carga.',
+    url: 'assets/images/imgsGames/puente.png',
+    alt: 'Puente de cercha en construcción sobre un río',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/programa-el-robot',
+    kind: 'game',
+    title: 'Programa el Robot',
+    description: 'Cada acierto da un bloque: arma el programa para que el robot llegue a la meta.',
+    url: 'assets/images/imgsGames/robot.png',
+    alt: 'Robot sobre una cuadrícula con bloques de instrucciones',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/rompe-la-olla',
+    kind: 'game',
+    title: 'Rompe la Olla',
+    description: 'Marca las ollas con respuestas correctas y rómpelas todas de una vez.',
+    url: 'assets/images/imgsGames/rompaOlla.png',
+    alt: 'Ollas de barro colgadas en una fiesta',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/rosco',
+    kind: 'game',
+    title: 'El Rosco',
+    description: 'Lee la definición de cada letra y escribe la palabra para completar el rosco.',
+    url: 'assets/images/imgsGames/rosco.png',
+    alt: 'Rueda de letras de colores',
+    category: 'words'
+  },
+  {
+    link: '/juegos/sancocho',
+    kind: 'game',
+    title: 'El Sancocho de Río',
+    description: 'Cada acierto echa un ingrediente a la olla: respeta los tiempos y cuida el fuego.',
+    url: 'assets/images/imgsGames/sancocho.png',
+    alt: 'Olla de sancocho sobre un fogón junto al río',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/silleta',
+    kind: 'game',
+    title: 'La Silleta',
+    description: 'Clasifica cada concepto, gana flores y arma una silleta para el desfile.',
+    url: 'assets/images/imgsGames/silleta.png',
+    alt: 'Silleta llena de flores de colores',
+    category: 'organize'
+  },
+  {
+    link: '/juegos/tira-y-afloja',
+    kind: 'game',
+    title: 'Tira y Afloja',
+    description: 'Cada acierto jala la cuerda: vence al equipo rival antes de caer al barro.',
+    url: 'assets/images/imgsGames/tiraAfloja.png',
+    alt: 'Dos equipos tirando de una cuerda sobre un charco de barro',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/trompo',
+    kind: 'game',
+    title: 'El Trompo',
+    description: 'Cada acierto da un tiro: lanza el trompo y haz trucos mientras baila.',
+    url: 'assets/images/imgsGames/trompo.png',
+    alt: 'Trompo girando sobre un parche en el piso',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/tuberias',
+    kind: 'game',
+    title: 'Tuberías del Saber',
+    description: 'Cada acierto entrega un tubo: arma el acueducto y lleva el agua a la finca.',
+    url: 'assets/images/imgsGames/tuberias.png',
+    alt: 'Plano de tuberías que lleva agua hasta una finca',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/vara-de-premios',
+    kind: 'game',
+    title: 'Vara de Premios',
+    description: 'Trepa la vara engrasada: cada acierto sube un tramo y acerca los premios.',
+    url: 'assets/images/imgsGames/varaPremios.png',
+    alt: 'Vara engrasada con premios colgados en lo alto',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/vuelta-en-bicicleta',
+    kind: 'game',
+    title: 'La Vuelta en Bicicleta',
+    description: 'Cada pregunta es un tramo: administra tu energía y cruza primero la meta.',
+    url: 'assets/images/imgsGames/vuelta.png',
+    alt: 'Ciclistas subiendo una montaña',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/yermis',
+    kind: 'game',
+    title: 'Yermis',
+    description: 'Cada acierto da una tapa: esquiva el pelotazo y arma la torre.',
+    url: 'assets/images/imgsGames/yermis.png',
+    alt: 'Torre de tapas y un jugador esquivando la pelota',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/carrera-de-zancos',
+    kind: 'game',
+    title: 'Carrera de Zancos',
+    description: 'Une cada concepto con su pareja: cada acierto es un paso sobre los zancos.',
+    url: 'assets/images/imgsGames/zancos.png',
+    alt: 'Persona caminando en zancos por una calle',
+    category: 'organize'
   },
   {
     link: '/actividades/seleccion-unica',

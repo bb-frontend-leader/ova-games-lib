@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameParques } from '@/games/game-parques';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GameParquesPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'parques');
+  const intro = useGameEditor(
+    'Responde bien para lanzar los dados y llevar tus fichas hasta el cielo antes que tu rival.'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +75,7 @@ export default function GameParquesPage() {
     <GamePage
       link="/juegos/parques"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -125,7 +130,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameParques.Init textInit="Responde bien para lanzar los dados y llevar tus fichas hasta el cielo antes que tu rival." />
+            <GameParques.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

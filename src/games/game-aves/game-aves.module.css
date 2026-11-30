@@ -1,0 +1,1555 @@
+/* Avistamiento de aves: el cuaderno de campo en el bosque de niebla, con su guía de aves y su cámara */
+
+.aves,
+.init {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  color: #17302a;
+  background: radial-gradient(circle at 94% 4%, rgb(191 228 238 / 0.35), transparent 34%),
+    radial-gradient(circle at 4% 96%, rgb(255 207 77 / 0.22), transparent 40%),
+    linear-gradient(170deg, #175544, #05211b 85%);
+  border-radius: 0.9rem;
+  container-type: inline-size;
+}
+
+.aves {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: left;
+}
+
+/* Escenario: marcador, selva y guía dentro de un marco de papel */
+.screen {
+  overflow: hidden;
+  background: #0b3328;
+  border: 5px solid #f6eedb;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.45rem;
+  list-style: none;
+}
+
+.hud-item {
+  display: grid;
+  grid-template-areas:
+    'icon label'
+    'icon value';
+  grid-template-columns: auto 1fr;
+  column-gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.25rem 0.65rem;
+  color: #17302a;
+  background: linear-gradient(90deg, #ffcf4d 0 0.3rem, #fbf6e9 0.3rem);
+  border-radius: 0.6rem;
+}
+
+.hud-icon {
+  grid-area: icon;
+  font-size: 1.4rem;
+  color: #11603f;
+}
+
+.hud-label {
+  grid-area: label;
+  padding-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hud-value {
+  grid-area: value;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La selva */
+.stage {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  /* En pantallas bajas la escena se achica para verse junto a los botones */
+  max-width: clamp(22rem, calc((100vh - 18rem) * 1.5), 42rem);
+  margin: 0 auto;
+  aspect-ratio: 600 / 400;
+  scroll-margin-block: 4.5rem 0.5rem;
+  /* Los carteles se miden con la escena, no con el juego */
+  container-type: inline-size;
+}
+
+.stage[data-narrow] {
+  max-width: clamp(18rem, calc((100vh - 17rem) * 1.04), 30rem);
+  aspect-ratio: 440 / 420;
+}
+
+.forest {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.banner {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  z-index: 2;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 94%;
+  margin: 0;
+  padding: 0 1.1rem 0.15rem;
+  font-size: clamp(0.9rem, 4.4cqw, 1.6rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: #ffffff;
+  text-align: center;
+  background: #9c2f0b;
+  border: 3px solid #ffffff;
+  border-radius: 2rem;
+  box-shadow: 0 0.25rem 0 rgb(0 0 0 / 0.35);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* Los escondites */
+.spots {
+  position: absolute;
+  inset: 0;
+}
+
+.spot {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0;
+  font: inherit;
+  background: transparent;
+  border: 3px dashed #ffffff;
+  border-radius: 32%;
+  box-shadow: 0 0 0 2px rgb(5 33 27 / 0.55);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.spot:hover {
+  background: rgb(255 255 255 / 0.14);
+  border-style: solid;
+}
+
+.spot[data-guide] {
+  border: 5px solid #ffcf4d;
+  box-shadow: 0 0 0 3px #17302a;
+}
+
+.spot:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px #17302a;
+}
+
+.spot-number,
+.spot-guide {
+  position: absolute;
+  top: -0.4rem;
+  left: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: #17302a;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.spot-guide {
+  right: -0.2rem;
+  left: auto;
+  font-size: 1.1rem;
+  color: #17302a;
+  background: #ffcf4d;
+  border-color: #17302a;
+}
+
+/* La mira de la cámara */
+.finder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: radial-gradient(circle at 14% 26%, rgb(196 235 150 / 0.55) 0 5%, transparent 9%),
+    radial-gradient(circle at 84% 18%, rgb(235 250 220 / 0.5) 0 4%, transparent 8%),
+    radial-gradient(circle at 90% 70%, rgb(150 215 120 / 0.5) 0 8%, transparent 14%),
+    radial-gradient(circle at 8% 82%, rgb(255 220 130 / 0.4) 0 6%, transparent 12%),
+    radial-gradient(circle at 50% 44%, #7fb895, #2c6a4e 55%, #0f3a2a);
+}
+
+.subject {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  width: 100%;
+  height: 80%;
+  overflow: visible;
+}
+
+.corners {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.corners path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.finder[data-level='3'] .corners path {
+  stroke: #8dffb8;
+  stroke-width: 7px;
+}
+
+.level {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  padding: 0.2rem 1rem;
+  font-size: clamp(0.85rem, 4cqw, 1.2rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: #ffffff;
+  background: #17302a;
+  border: 2px solid #ffffff;
+  border-radius: 2rem;
+  translate: -50% 0;
+}
+
+.finder[data-level='3'] .level {
+  color: #06251a;
+  background: #8dffb8;
+  border-color: #06251a;
+}
+
+/* La foto */
+.photo {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  box-sizing: border-box;
+  height: 90%;
+  aspect-ratio: 1 / 1;
+  padding: 0.5rem 0.5rem 0;
+  background: #ffffff;
+  border-radius: 0.35rem;
+  box-shadow: 0 0.6rem 1.2rem rgb(0 0 0 / 0.45);
+  translate: -50% 0;
+  rotate: -2deg;
+}
+
+.photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: linear-gradient(#c4e8f0, #7ab895);
+}
+
+.photo[data-quality='blurry'] svg {
+  background: linear-gradient(#b4c2c5, #7e9188);
+}
+
+.photo p {
+  margin: 0;
+  padding: 0.15rem 0.2rem 0.25rem;
+  font-size: clamp(0.8rem, 3.8cqw, 1.15rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: #17302a;
+  text-align: center;
+}
+
+.stamp {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  margin: 0;
+  padding: 0.1rem 0.8rem;
+  font-size: clamp(0.9rem, 4.6cqw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: #ffffff;
+  text-transform: uppercase;
+  background: #11603f;
+  border: 3px double #ffffff;
+  border-radius: 0.5rem;
+  rotate: 11deg;
+}
+
+.stamp[data-stamp='again'] {
+  color: #17302a;
+  background: #ffcf4d;
+  border-color: #17302a;
+}
+
+.stamp[data-stamp='blurry'],
+.stamp[data-stamp='decoy'] {
+  background: #9c2f0b;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Bajo la selva */
+.mat {
+  display: grid;
+  justify-items: center;
+  padding: 0.6rem;
+}
+
+.album {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.album-title {
+  margin: 0;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+}
+
+.birds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bird {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.15rem 0.1rem 0.2rem;
+  color: #17302a;
+  background: #e4ddc9;
+  border: 2px dashed #6f6854;
+  border-radius: 0.6rem;
+}
+
+.bird[data-saved] {
+  background: #fff3c9;
+  border: 2px solid #ffcf4d;
+  box-shadow: 0 0.2rem 0 #b98c10;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 4.5rem;
+  aspect-ratio: 112 / 106;
+  /* El cielo detrás deja ver también las aves blancas */
+  background: linear-gradient(#c4e8f0, #a5d3b6);
+  border-radius: 0.4rem;
+}
+
+.bird-name {
+  max-width: 100%;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.worth,
+.saved {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  min-width: 1.35rem;
+  padding: 0 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1.35;
+  color: #ffffff;
+  text-align: center;
+  background: #17302a;
+  border-radius: 2rem;
+}
+
+.saved {
+  right: 0.15rem;
+  left: auto;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 1.2rem;
+  font-size: 0.8rem;
+  background: #11603f;
+}
+
+.controls {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: center;
+  width: min(100%, 30rem);
+}
+
+.ring-label {
+  margin: 0;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ring {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+}
+
+.ring input {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: #ffcf4d;
+  cursor: pointer;
+}
+
+.ring input:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 1px;
+  border-radius: 1rem;
+}
+
+.turn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1.35rem;
+  color: #17302a;
+  background: #fbf6e9;
+  border: 2px solid #ffcf4d;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.turn:active {
+  background: #ffcf4d;
+}
+
+.big {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 22rem);
+  min-height: 3.5rem;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #ffffff;
+  background: #b8400c;
+  border: 3px solid #ffffff;
+  border-radius: 2rem;
+  box-shadow: 0 0.35rem 0 #6d2403;
+  cursor: pointer;
+  /* Un toque rápido no debe seleccionar texto ni hacer zoom */
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.big svg {
+  flex: none;
+}
+
+.big:active {
+  translate: 0 0.25rem;
+  box-shadow: 0 0.1rem 0 #6d2403;
+}
+
+.turn:focus-visible,
+.big:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #17302a;
+}
+
+/* Consola */
+.console {
+  display: grid;
+  min-width: 0;
+}
+
+.card {
+  --ghost-ink: #17302a;
+
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  color: #17302a;
+  background: #fffdf6;
+  border: 3px solid #ffcf4d;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.4);
+}
+
+.card[data-summary] {
+  justify-items: center;
+  text-align: center;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+}
+
+.tag,
+.reward {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: #11603f;
+  border-radius: 2rem;
+}
+
+.reward {
+  color: #17302a;
+  background: #ffe49a;
+}
+
+.ask {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ask h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #4b5f55;
+}
+
+.tip {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  font-weight: 800;
+  line-height: 1.35;
+  background: #ffe49a;
+  border: 2px solid #8a6a00;
+  border-radius: 0.75rem;
+}
+
+.tip svg,
+.praise svg,
+.reward svg,
+.verdict-title svg {
+  flex: none;
+}
+
+.answers {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.answer {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.7rem 0.35rem 0.45rem;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #17302a;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: #f4efdd;
+  border: 2px solid #11603f;
+  border-radius: 0.9rem;
+  box-shadow: 0 0.25rem 0 #11603f;
+  cursor: pointer;
+}
+
+.answer:hover:not([aria-disabled]) {
+  background: #e2f1df;
+}
+
+.answer:focus-visible {
+  outline: 3px solid #b8400c;
+  outline-offset: 3px;
+}
+
+.answer span:nth-child(2) {
+  min-width: 0;
+}
+
+.answer[data-crossed] {
+  color: #565f69;
+  text-decoration: line-through;
+  background: #eceef0;
+  border-color: #79828c;
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+.letter {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: #b8400c;
+  border-radius: 0.7rem;
+}
+
+.answer[data-crossed] .letter {
+  background: #5f6771;
+}
+
+.praise {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  color: #07382a;
+  background: #ddf7ea;
+  border: 2px solid #12795a;
+  border-radius: 0.75rem;
+}
+
+.praise p {
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.praise p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.5rem;
+  align-items: center;
+}
+
+.points {
+  flex: none;
+  padding: 0.05rem 0.7rem;
+  font-weight: 900;
+  color: #ffcf4d;
+  background: #17302a;
+  border-radius: 2rem;
+}
+
+.praise .points,
+.verdict-title .points {
+  margin-left: auto;
+}
+
+/* Cómo salió la foto */
+.verdict {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  color: #3d2c00;
+  background: #ffefb8;
+  border: 2px solid #8a6a00;
+  border-radius: 0.75rem;
+}
+
+.verdict[data-outcome='drop'],
+.verdict[data-outcome='end'] {
+  color: #5e1c06;
+  background: #fde8df;
+  border-color: #9c2f0b;
+}
+
+.verdict-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.verdict-text {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.fact {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  line-height: 1.4;
+  color: #17302a;
+  background: #fffdf6;
+  border-left: 0.35rem solid #11603f;
+  border-radius: 0.35rem;
+}
+
+/* Botones */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.card[data-summary] .actions {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  font: inherit;
+  font-weight: 800;
+  color: #ffffff;
+  background: #b8400c;
+  border: 2px solid transparent;
+  border-radius: 2rem;
+  box-shadow: 0 0.25rem 0 #6d2403;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.05rem 0 #6d2403;
+}
+
+.btn[data-variant='ghost'] {
+  color: var(--ghost-ink, #ffffff);
+  background: transparent;
+  border-color: currentcolor;
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #17302a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px #ffffff;
+}
+
+/* Cierre */
+.medal {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.6rem;
+  color: #6b4200;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc928 55%, #d68a00);
+  border-radius: 50%;
+  box-shadow: 0 0.25rem 0 #a56a00;
+}
+
+.medal[data-rank='2'] {
+  color: #37474f;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8dc 55%, #90a4ae);
+  box-shadow: 0 0.25rem 0 #607d8b;
+}
+
+.medal[data-rank='3'] {
+  color: #4e2506;
+  background: radial-gradient(circle at 35% 30%, #ffe0c2, #d8935a 55%, #a05a22);
+  box-shadow: 0 0.25rem 0 #7a3f12;
+}
+
+.medal[data-rank='4'] {
+  color: #07304a;
+  background: radial-gradient(circle at 35% 30%, #e6f6ff, #9fd8ff 55%, #4c9fd0);
+  box-shadow: 0 0.25rem 0 #2c749f;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #9c2f0b;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.summary-title:focus-visible,
+.rules-title:focus-visible {
+  outline: 3px solid #b8400c;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.summary-text {
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem;
+  background: #eef3e2;
+  border-radius: 0.75rem;
+}
+
+.stat dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3d5548;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.gallery-title {
+  margin: 0;
+  font-weight: 900;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery li {
+  display: grid;
+  justify-items: center;
+  width: 6.5rem;
+  margin: 0;
+  padding: 0.3rem 0.25rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  background: #ffffff;
+  border: 1px solid #cfc4a4;
+  border-radius: 0.35rem;
+  box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 0.2);
+  rotate: -1.5deg;
+}
+
+.gallery li:nth-child(even) {
+  rotate: 1.5deg;
+}
+
+.gallery svg {
+  width: 100%;
+  background: linear-gradient(#c4e8f0, #a5d3b6);
+}
+
+.review {
+  width: 100%;
+  text-align: left;
+}
+
+.review summary {
+  padding: 0.5rem 0;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.review summary:focus-visible {
+  outline: 3px solid #b8400c;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.path {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.path li {
+  padding: 0.3rem 0.6rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  background: #ffffff;
+  border: 1px solid #c9d3bd;
+  border-radius: 0.5rem;
+}
+
+.path li::marker {
+  font-weight: 900;
+}
+
+.path li > span,
+.path li > b,
+.path li > small {
+  display: block;
+}
+
+.path li > b {
+  font-weight: 800;
+}
+
+.path small {
+  font-size: 0.85rem;
+  color: #4b5f55;
+}
+
+/* Efectos */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--fx-color);
+}
+
+/* Inicio */
+.init-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.init {
+  display: grid;
+  place-items: center;
+  min-height: 42rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.init-content {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: min(100%, 40rem);
+}
+
+.init-title {
+  margin: 0;
+  padding: 0.2em 0.9em 0.3em;
+  font-size: clamp(1.6rem, 7.4cqw, 2.9rem);
+  line-height: 1.12;
+  color: #17302a;
+  background: #fffdf6;
+  border-bottom: 0.4rem solid #ffcf4d;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.4rem 0 rgb(0 0 0 / 0.35);
+}
+
+.init-text {
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 0;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.init-content > .btn {
+  padding-inline: 2.5rem;
+  font-size: 1.15rem;
+}
+
+.showcase {
+  display: block;
+  width: min(100%, 28rem);
+  border: 4px solid #ffffff;
+  border-radius: 1rem;
+}
+
+.rules {
+  --ghost-ink: #17302a;
+
+  display: grid;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem;
+  text-align: left;
+  color: #17302a;
+  background: #fffdf6;
+  border: 3px solid #ffcf4d;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.4);
+}
+
+.rules-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: inherit;
+}
+
+.rules-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.4;
+}
+
+/* Movimiento: solo si el sistema lo permite y el estudiante no detuvo las animaciones */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-stop-animations='true']) {
+    .answer,
+    .spot,
+    .turn {
+      transition: background-color 0.15s;
+    }
+
+    /* Lo que está en la selva se asoma */
+    .peek {
+      animation: peek 0.5s calc(var(--i) * 0.12s) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    }
+
+    .peek [data-leaves],
+    .bush [data-leaves] {
+      animation: sway 0.9s ease-in-out 4 alternate;
+    }
+
+    .spot[data-guide] {
+      animation: beckon 0.5s ease-in-out 8 alternate;
+    }
+
+    .flock [data-flock] path {
+      animation: fly 1.5s calc(var(--i) * 0.07s) ease-in both;
+    }
+
+    .finder {
+      animation: appear 0.25s both;
+    }
+
+    .flash {
+      animation: flash 0.45s ease-out both;
+    }
+
+    .photo {
+      animation: drop 0.5s 0.15s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+
+    .stamp {
+      animation: stamp 0.35s 0.6s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    }
+
+    .bird[data-fresh] {
+      animation: land 0.7s 0.4s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    }
+
+    .banner {
+      animation: pop 0.35s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    }
+
+    .ask,
+    .answers,
+    .controls,
+    .praise,
+    .verdict {
+      animation: rise 0.35s ease-out both;
+    }
+
+    .init-content {
+      animation: rise 0.5s ease-out both;
+    }
+  }
+}
+
+@keyframes peek {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.8;
+  }
+}
+
+@keyframes sway {
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes beckon {
+  to {
+    scale: 1.06;
+  }
+}
+
+@keyframes fly {
+  to {
+    opacity: 0;
+    translate: 150px -190px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.95;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    scale: 1.2;
+    rotate: 6deg;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+@keyframes land {
+  from {
+    scale: 1.45;
+    rotate: -8deg;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.7rem;
+  }
+}
+
+/* Pantalla ancha */
+@container (min-width: 38rem) {
+  .birds {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .aves {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+/* El resto se ajusta al ancho del juego (no al de la ventana): el panel que lo contiene puede ser más estrecho que ella */
+@container (max-width: 29.99rem) {
+  .screen {
+    border-width: 3px;
+  }
+
+  .hud {
+    grid-template-columns: repeat(4, auto);
+    gap: 0.2rem;
+    padding: 0.25rem;
+  }
+
+  .hud-item {
+    grid-template-areas:
+      'label'
+      'value';
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0.2rem 0.15rem;
+    text-align: center;
+    border-radius: 0.5rem;
+  }
+
+  .hud-icon {
+    display: none;
+  }
+
+  .hud-label {
+    font-size: 0.62rem;
+  }
+
+  .hud-value {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .banner {
+    padding-inline: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .spot-number,
+  .spot-guide {
+    width: 1.35rem;
+    height: 1.35rem;
+    font-size: 0.75rem;
+  }
+
+  .level {
+    font-size: 0.78rem;
+  }
+
+  .stamp {
+    right: 1%;
+    padding-inline: 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .photo {
+    height: 86%;
+    padding: 0.3rem 0.3rem 0;
+  }
+
+  .photo p {
+    font-size: 0.75rem;
+  }
+
+  .mat {
+    padding: 0.4rem 0.3rem 0.5rem;
+  }
+
+  .album-title,
+  .ring-label {
+    font-size: 0.82rem;
+  }
+
+  .birds {
+    gap: 0.25rem;
+  }
+
+  .bird-name {
+    font-size: 0.6rem;
+  }
+
+  .worth,
+  .saved {
+    min-width: 1.1rem;
+    font-size: 0.58rem;
+  }
+
+  .saved {
+    height: 1rem;
+    font-size: 0.65rem;
+  }
+
+  .ring {
+    gap: 0.35rem;
+  }
+
+  .big {
+    min-height: 3.25rem;
+    font-size: 1.1rem;
+  }
+
+  .card {
+    padding: 0.75rem 0.6rem 0.8rem;
+  }
+
+  .rules {
+    padding: 0.9rem 0.6rem 0.8rem;
+  }
+
+  .tag,
+  .reward {
+    padding-inline: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .ask h3 {
+    font-size: 1.02rem;
+  }
+
+  .hint,
+  .tip,
+  .praise {
+    font-size: 0.82rem;
+  }
+
+  .answer {
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.4rem 0.25rem 0.3rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .letter {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.85rem;
+  }
+
+  .quote {
+    font-size: 0.95rem;
+  }
+
+  .verdict {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .verdict-title {
+    font-size: 1rem;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0.9rem;
+  }
+
+  .gallery li {
+    width: 5.2rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Celulares muy angostos */
+@container (max-width: 16rem) {
+  .banner {
+    padding-inline: 0.45rem;
+    font-size: 0.78rem;
+    border-width: 2px;
+  }
+
+  .spot {
+    border-width: 2px;
+  }
+
+  .spot-number,
+  .spot-guide {
+    width: 1.1rem;
+    height: 1.1rem;
+    font-size: 0.62rem;
+    border-width: 1px;
+  }
+
+  .level {
+    padding-inline: 0.5rem;
+    font-size: 0.66rem;
+  }
+
+  .stamp {
+    font-size: 0.62rem;
+    border-width: 2px;
+    border-style: solid;
+  }
+
+  .photo p {
+    font-size: 0.62rem;
+  }
+
+  .bird-name {
+    font-size: 0.52rem;
+  }
+
+  .worth,
+  .saved {
+    top: 0;
+    left: 0;
+    font-size: 0.52rem;
+  }
+
+  .saved {
+    right: 0;
+    left: auto;
+  }
+
+  .turn {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.1rem;
+  }
+
+  .big {
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .verdict-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .verdict-title .points {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (forced-colors: active) {
+  .card,
+  .rules,
+  .tag,
+  .reward,
+  .answer,
+  .letter,
+  .big,
+  .turn,
+  .tip,
+  .spot-number,
+  .spot-guide,
+  .level,
+  .stamp,
+  .bird,
+  .worth,
+  .saved,
+  .verdict,
+  .praise,
+  .btn,
+  .banner,
+  .hud-item {
+    border: 2px solid ButtonText;
+  }
+
+  .bird {
+    border-style: dashed;
+  }
+
+  .bird[data-saved],
+  .spot[data-guide],
+  .finder[data-level='3'] .level {
+    border: 4px double Highlight;
+  }
+
+  .spot {
+    border-color: ButtonText;
+  }
+
+  /* La mira y la foto son imágenes: sin su fondo se vería la selva de atrás */
+  .finder {
+    forced-color-adjust: none;
+  }
+
+  .spot:focus-visible,
+  .turn:focus-visible,
+  .big:focus-visible,
+  .ring input:focus-visible,
+  .answer:focus-visible,
+  .btn:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

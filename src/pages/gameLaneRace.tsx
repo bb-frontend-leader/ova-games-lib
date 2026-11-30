@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameLaneRace } from '@/games/game-lane-race';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameLaneRacePage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'lane');
+  const intro = useGameEditor('Elige el carril con la respuesta correcta y llega primero a la meta.');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +73,7 @@ export default function GameLaneRacePage() {
     <GamePage
       link="/juegos/carrera-de-carriles"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -125,7 +128,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameLaneRace.Init textInit="Elige el carril con la respuesta correcta y llega primero a la meta." />
+            <GameLaneRace.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

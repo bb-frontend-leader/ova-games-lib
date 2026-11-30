@@ -1,10 +1,12 @@
 import { useRef } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 
+import { Button } from '@/components/ui';
 import { getCategoryLabel, getGame, getKindSingular } from '@/data/dataGames';
 import type { GameEditor } from '@/hooks';
 
 import { GameEditorBar } from '../game-editor/game-editor-bar';
+import { IntroEditor } from '../game-editor/intro-editor';
 import { ScreenshotButton } from '../game-editor/screenshot-button';
 
 import css from './game-page.module.css';
@@ -26,6 +28,8 @@ interface Props {
   editorNoun?: string;
   /** La ventana del editor; va fuera del juego para que no se reinicie con él. */
   editorDialog?: React.ReactNode;
+  /** El texto de la pantalla de inicio (`useGameEditor('…')`). Con él, el docente puede cambiarlo. */
+  intro?: GameEditor<string>;
   /** El juego o la actividad en funcionamiento (y sus modales). */
   children: React.ReactNode;
 }
@@ -39,6 +43,7 @@ export const GamePage: React.FC<Props> = ({
   editor,
   editorNoun,
   editorDialog,
+  intro,
   children
 }) => {
   const demoRef = useRef<HTMLElement>(null);
@@ -66,16 +71,23 @@ export const GamePage: React.FC<Props> = ({
 
       {editor && (
         <GameEditorBar editor={editor} noun={editorNoun}>
+          {intro && <Button label="Editar texto de inicio" variant="secondary" onClick={intro.open} />}
           <ScreenshotButton targetRef={demoRef} filename={link.split('/').filter(Boolean).pop() ?? 'captura'} />
         </GameEditorBar>
       )}
 
-      {/* La `key` reinicia el juego cuando el docente carga su contenido. */}
-      <section ref={demoRef} key={editor?.version ?? 0} className={css.demo} aria-label={`${kindLabel}: ${game.title}`}>
+      {/* La `key` reinicia el juego cuando el docente carga su contenido o cambia el texto de inicio. */}
+      <section
+        ref={demoRef}
+        key={`${editor?.version ?? 0}-${intro?.version ?? 0}`}
+        className={css.demo}
+        aria-label={`${kindLabel}: ${game.title}`}
+      >
         {children}
       </section>
 
       {editorDialog}
+      {intro && <IntroEditor intro={intro} />}
 
       <section className={css.info} aria-labelledby="how-it-works">
         <h2 id="how-it-works" className={css.info__title}>

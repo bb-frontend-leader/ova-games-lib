@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameTreasureMap } from '@/games/game-treasure-map';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -71,6 +72,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameTreasureMapPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'treasure');
+  const intro = useGameEditor('Navega de isla en isla respondiendo preguntas hasta llegar a la isla del tesoro.');
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -80,6 +82,7 @@ export default function GameTreasureMapPage() {
     <GamePage
       link="/juegos/mapa-del-tesoro"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -134,7 +137,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameTreasureMap.Init textInit="Navega de isla en isla respondiendo preguntas hasta llegar a la isla del tesoro." />
+            <GameTreasureMap.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

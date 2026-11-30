@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameCastle } from '@/games/game-castle';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -28,6 +29,7 @@ const LIMITS: QuestionLimits = {
 
 export default function GameCastlePage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'castle');
+  const intro = useGameEditor('Elige el bloque con la respuesta correcta y abre la puerta del castillo.');
   const [item] = editor.questions;
   const QUESTION = {
     question: item.question,
@@ -40,6 +42,7 @@ export default function GameCastlePage() {
     <GamePage
       link="/juegos/castillo"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -95,7 +98,7 @@ C) Madrid`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameCastle.Init textInit="Elige el bloque con la respuesta correcta y abre la puerta del castillo." />
+            <GameCastle.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

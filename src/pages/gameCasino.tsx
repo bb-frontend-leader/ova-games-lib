@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GameActions, GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Button, Panel } from '@/components/ui';
 import { GameCasino } from '@/games/game-casino';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_ROUNDS: EditableQuestion[] = [
   {
@@ -49,11 +50,13 @@ export default function GameCasinoPage() {
   const [current, setCurrent] = useState(0);
   const [bet, setBet] = useState(0);
   const [points, setPoints] = useState(0);
+  const intro = useGameEditor('Apuesta fichas a lo que sabes y gana contra la banca.');
 
   // Con preguntas nuevas la partida empieza de cero.
-  const [seenVersion, setSeenVersion] = useState(editor.version);
-  if (seenVersion !== editor.version) {
-    setSeenVersion(editor.version);
+  const run = editor.version + intro.version; // Cambia cada vez que el juego se reinicia
+  const [seenRun, setSeenRun] = useState(run);
+  if (seenRun !== run) {
+    setSeenRun(run);
     setCurrent(0);
     setBet(0);
     setPoints(0);
@@ -82,6 +85,7 @@ export default function GameCasinoPage() {
     <GamePage
       link="/juegos/apuesta-inteligente"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -140,7 +144,7 @@ Pregunta 2: ...`}</pre>
           <Panel.Section>
             <Stage center>
               <p className="u-font-bold">Bienvenido al casino educativo. Apuesta con sabiduría.</p>
-              <GameCasino.Init textInit="Apuesta fichas a lo que sabes y gana contra la banca." />
+              <GameCasino.Init textInit={intro.content} />
             </Stage>
           </Panel.Section>
 

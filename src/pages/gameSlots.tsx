@@ -4,6 +4,7 @@ import type { EditableQuestion, QuestionLimits, ResultState } from '@/components
 import { GamePage, QuestionsEditor, ResultModals, Stage, useQuestionsEditor } from '@/components';
 import { Panel } from '@/components/ui';
 import { GameSlots } from '@/games/game-slots';
+import { useGameEditor } from '@/hooks';
 
 const DEFAULT_QUESTIONS: EditableQuestion[] = [
   {
@@ -62,6 +63,9 @@ const LIMITS: QuestionLimits = {
 
 export default function GameSlotsPage() {
   const editor = useQuestionsEditor(DEFAULT_QUESTIONS, 'slots');
+  const intro = useGameEditor(
+    'Responde bien para ganar tiradas, tira de la palanca y busca los tres diamantes del jackpot.'
+  );
   const QUESTIONS = editor.questions;
   const [feedback, setFeedback] = useState<ResultState>(null);
 
@@ -71,6 +75,7 @@ export default function GameSlotsPage() {
     <GamePage
       link="/juegos/tragamonedas"
       editor={editor}
+      intro={intro}
       editorDialog={<QuestionsEditor editor={editor} limits={LIMITS} />}
       description={
         <>
@@ -126,7 +131,7 @@ Pregunta 2: ...`}</pre>
       <Panel>
         <Panel.Section>
           <Stage center>
-            <GameSlots.Init textInit="Responde bien para ganar tiradas, tira de la palanca y busca los tres diamantes del jackpot." />
+            <GameSlots.Init textInit={intro.content} />
           </Stage>
         </Panel.Section>
 

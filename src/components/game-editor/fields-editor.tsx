@@ -15,6 +15,8 @@ export interface FieldDef {
   optional?: boolean;
   maxLength?: number;
   multiline?: boolean;
+  /** Si se indica, el campo es una lista desplegable y arranca en la primera opción. */
+  options?: string[];
 }
 
 export interface FieldsConfig {
@@ -43,7 +45,7 @@ const FieldsForm: React.FC<Props> = ({ editor, config }) => {
   const counter = useRef(0);
   const nextKey = () => (counter.current += 1);
 
-  const blank = () => Object.fromEntries(config.fields.map((field) => [field.key, '']));
+  const blank = () => Object.fromEntries(config.fields.map((field) => [field.key, field.options?.[0] ?? '']));
 
   const [drafts, setDrafts] = useState<DraftItem[]>(() =>
     editor.content.map((values) => ({ key: nextKey(), values: { ...blank(), ...values } }))
@@ -106,15 +108,30 @@ const FieldsForm: React.FC<Props> = ({ editor, config }) => {
                       {field.label}
                       {field.optional && ' (opcional)'}
                     </label>
-                    <Control
-                      id={id}
-                      className={css.control}
-                      required={!field.optional}
-                      maxLength={field.maxLength}
-                      value={draft.values[field.key]}
-                      onChange={(event) => setValue(draft.key, field.key, event.target.value)}
-                      {...(field.multiline ? { rows: 2 } : { type: 'text' })}
-                    />
+                    {field.options ? (
+                      <select
+                        id={id}
+                        className={css.control}
+                        value={draft.values[field.key]}
+                        onChange={(event) => setValue(draft.key, field.key, event.target.value)}
+                      >
+                        {field.options.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <Control
+                        id={id}
+                        className={css.control}
+                        required={!field.optional}
+                        maxLength={field.maxLength}
+                        value={draft.values[field.key]}
+                        onChange={(event) => setValue(draft.key, field.key, event.target.value)}
+                        {...(field.multiline ? { rows: 2 } : { type: 'text' })}
+                      />
+                    )}
                     {field.hint && <span className={css.hint}>{field.hint}</span>}
                   </div>
                 );

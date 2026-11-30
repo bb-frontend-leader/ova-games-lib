@@ -1,0 +1,932 @@
+/* Cuchara y huevo: la carrera arriba y la afirmación debajo, sobre un mantel de cuadros */
+
+.cuchara,
+.init {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  color: #12343b;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.09) 0 1rem, transparent 1rem 2rem),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.09) 0 1rem, transparent 1rem 2rem),
+    linear-gradient(165deg, #0b6e75, #05383f 85%);
+  border-radius: 1.25rem;
+  container-type: inline-size;
+}
+
+.cuchara {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: left;
+}
+
+/* Escenario: marcador y pista en un mismo marco */
+.screen {
+  overflow: hidden;
+  background: #05383f;
+  border: 3px solid #ffd60a;
+  border-radius: 1rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+}
+
+.hud-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'icon label'
+    'icon value';
+  column-gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0.7rem;
+}
+
+.hud-item[data-alert] {
+  background: #7a2e12;
+  border-color: #ffb08a;
+}
+
+.hud-icon {
+  grid-area: icon;
+  font-size: 1.4rem;
+  color: #ffd60a;
+}
+
+.hud-item[data-id='streak'] .hud-icon {
+  color: #ff9770;
+}
+
+.hud-item[data-id='balance'] .hud-icon {
+  color: #fff1cf;
+}
+
+.hud-item[data-id='goal'] .hud-icon {
+  color: #a8f0d8;
+}
+
+.hud-label {
+  grid-area: label;
+  font-size: 0.75rem;
+  line-height: 1.1;
+  color: #d3f4f7;
+}
+
+.hud-value {
+  grid-area: value;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffe566;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La pista */
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 300;
+  border-top: 3px solid #ffd60a;
+}
+
+/* Consola */
+.console {
+  display: grid;
+  min-width: 0;
+}
+
+.card {
+  --ghost-ink: #12343b;
+
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.8rem 1rem 1rem;
+  color: #12343b;
+  background: #fffdf4;
+  border-radius: 1rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.card[data-summary] {
+  justify-items: center;
+  text-align: center;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.tag {
+  padding: 0.2rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: #0b6e75;
+  border-radius: 999px;
+}
+
+.leg {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3d6269;
+}
+
+.statement {
+  display: grid;
+  place-items: center;
+  min-height: 3.4rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: inherit;
+  text-align: center;
+  background: #ffffff;
+  border: 2px dashed #7fb6bd;
+  border-radius: 0.8rem;
+}
+
+.hint {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  background: #dff6f8;
+  border-radius: 0.5rem;
+}
+
+.hint svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+/* Las dos respuestas */
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-bottom: 0.3rem;
+}
+
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 3.6rem;
+  padding: 0.5rem;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: #17693a;
+  border: 3px solid #0b3b20;
+  border-radius: 0.9rem;
+  box-shadow: 0 0.3rem 0 #0b3b20;
+  cursor: pointer;
+}
+
+.answer[data-answer='false'] {
+  background: #a8231a;
+  border-color: #580e09;
+  box-shadow: 0 0.3rem 0 #580e09;
+}
+
+.answer-icon {
+  flex: none;
+  font-size: 1.4rem;
+}
+
+.answer kbd {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.3rem;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #12343b;
+  background: #ffffff;
+  border-radius: 0.35rem;
+}
+
+.answer:hover:not([aria-disabled='true']) {
+  filter: brightness(1.12);
+}
+
+.answer:active:not([aria-disabled='true']),
+.answer[data-state] {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.1rem 0 #0b1f12;
+}
+
+.answer[data-state] {
+  outline: 4px solid #ffb703;
+  outline-offset: 1px;
+}
+
+.answer[aria-disabled='true'] {
+  cursor: default;
+}
+
+.answer[aria-disabled='true']:not([data-state]) {
+  filter: grayscale(0.55);
+}
+
+.answer:focus-visible {
+  outline: 4px solid #12343b;
+  outline-offset: 3px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tools .btn {
+  padding-block: 0.4rem;
+}
+
+.meter {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #3d6269;
+}
+
+.meter[data-wobbly] {
+  color: #8a2c0b;
+}
+
+.banner {
+  box-sizing: border-box;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 3.2rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  line-height: 1.35;
+  color: #06301a;
+  background: #dcf3e2;
+  border-radius: 0.6rem;
+}
+
+.banner svg {
+  flex: none;
+  font-size: 1.3rem;
+}
+
+.banner p {
+  display: grid;
+  flex: 1;
+  margin: 0;
+}
+
+.banner p > span {
+  font-size: 0.9rem;
+}
+
+/* Resultado de una respuesta o de una carrera */
+.verdict {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #4a3200;
+  background: #ffefb8;
+  border-left: 0.4rem solid #8a6100;
+  border-radius: 0.5rem;
+}
+
+.verdict[data-fell] {
+  color: #5a0f14;
+  background: #fde4e4;
+  border-left-color: #b4121b;
+}
+
+.verdict[data-ok] {
+  color: #06301a;
+  background: #dcf3e2;
+  border-left-color: #146c33;
+}
+
+.verdict-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.verdict-title svg,
+.perk svg {
+  flex: none;
+}
+
+.points {
+  flex: none;
+  margin-left: auto;
+  padding: 0.05rem 0.7rem;
+  font-weight: 900;
+  color: #ffe566;
+  background: #12343b;
+  border-radius: 999px;
+}
+
+.quote {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.verdict-text {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.perk {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  font-weight: 800;
+}
+
+.answered {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  text-align: left;
+}
+
+.answered > div {
+  padding: 0.35rem 0.65rem;
+  color: #12343b;
+  background: #ffffff;
+  border: 1px solid #b7d5d9;
+  border-radius: 0.5rem;
+}
+
+.answered dt {
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.answered dd {
+  margin: 0;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.answered small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Botones */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.card[data-summary] .actions {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.3rem;
+  font: inherit;
+  font-weight: 800;
+  color: #12343b;
+  background: #ffd60a;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 0.25rem 0 #9c8000;
+  cursor: pointer;
+}
+
+.btn:hover:not([aria-disabled='true']) {
+  filter: brightness(1.07);
+}
+
+.btn:active:not([aria-disabled='true']) {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.05rem 0 #9c8000;
+}
+
+.btn[data-variant='ghost'] {
+  color: var(--ghost-ink, #ffffff);
+  background: transparent;
+  border-color: currentcolor;
+  box-shadow: none;
+}
+
+.btn[data-variant='ghost'][aria-disabled='true'] {
+  color: #566a6e;
+  border-style: dashed;
+  cursor: default;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #12343b;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px #fffdf4;
+}
+
+/* Cierre */
+.medal {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.6rem;
+  color: #6b4200;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc928 55%, #d68a00);
+  border-radius: 50%;
+  box-shadow: 0 0.25rem 0 #a56a00;
+}
+
+.medal[data-rank='2'] {
+  color: #37474f;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8dc 55%, #90a4ae);
+  box-shadow: 0 0.25rem 0 #607d8b;
+}
+
+.medal[data-rank='3'] {
+  color: #4e2506;
+  background: radial-gradient(circle at 35% 30%, #ffe0c2, #d8935a 55%, #a05a22);
+  box-shadow: 0 0.25rem 0 #7a3f12;
+}
+
+.medal[data-rank='4'] {
+  color: #0d2f52;
+  background: radial-gradient(circle at 35% 30%, #d7efff, #7cc4ff 55%, #2a6fb0);
+  box-shadow: 0 0.25rem 0 #1b4f80;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #3d6269;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.summary-title:focus-visible,
+.rules-title:focus-visible {
+  outline: 3px solid #12343b;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.summary-text {
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem;
+  background: #ffffff;
+  border: 2px solid #b7d5d9;
+  border-radius: 0.75rem;
+}
+
+.stat dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3d6269;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.review {
+  width: 100%;
+  text-align: left;
+}
+
+.review summary {
+  padding: 0.5rem 0;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.review summary:focus-visible {
+  outline: 3px solid #12343b;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.review-round {
+  margin-top: 0.75rem;
+}
+
+.review-title {
+  margin: 0 0 0.35rem;
+  font-weight: 900;
+}
+
+/* Efectos */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--fx-color);
+}
+
+/* Inicio */
+.init-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.init {
+  display: grid;
+  place-items: center;
+  min-height: 40rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* El fondo es propio del juego (cuchara-init-bg): cielo, nubes, pradera, bandera y huevos */
+.init-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#5ec8e5, #e4fbff 72%);
+  border: 0.6rem solid #05383f;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.init-hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32%;
+}
+
+.init-cloud {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: min(24%, 8rem);
+  height: auto;
+}
+
+.init-cloud-right {
+  top: 5rem;
+  right: 1.5rem;
+  left: auto;
+  width: min(18%, 6rem);
+}
+
+.init-flag,
+.init-eggs {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  width: min(17%, 5rem);
+  height: auto;
+}
+
+.init-eggs {
+  right: 1rem;
+  left: auto;
+  width: min(23%, 7rem);
+}
+
+.init-content {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: min(100%, 40rem);
+}
+
+.init-title {
+  margin: 2rem 0 0;
+  padding: 0.15em 0.6em 0.25em;
+  font-size: clamp(1.8rem, 8cqw, 3rem);
+  line-height: 1.1;
+  color: #ffe566;
+  background: #05383f;
+  border: 0.2rem solid #ffd60a;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.35);
+}
+
+.init-text {
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  background: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.showcase {
+  width: min(70%, 15rem);
+  height: auto;
+}
+
+.init-content > .btn {
+  margin-bottom: 3rem;
+  padding-inline: 2.5rem;
+  font-size: 1.15rem;
+}
+
+.rules {
+  --ghost-ink: #12343b;
+
+  display: grid;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem;
+  text-align: left;
+  color: #12343b;
+  background: #fffdf4;
+  border-radius: 1rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.35);
+}
+
+.rules-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: inherit;
+}
+
+.rules-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.4;
+}
+
+/* Movimiento: solo si el sistema lo permite y el estudiante no detuvo las animaciones */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-stop-animations='true']) {
+    /* El huevo inestable se mece sobre la cuchara */
+    .rock {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: rock 0.45s ease-in-out infinite alternate;
+    }
+
+    .bob {
+      animation: bob 0.9s ease-in-out infinite alternate;
+    }
+
+    .statement,
+    .verdict {
+      animation: rise 0.35s ease-out both;
+    }
+
+    .init-content {
+      animation: rise 0.5s ease-out both;
+    }
+  }
+}
+
+@keyframes rock {
+  from {
+    rotate: -16deg;
+  }
+
+  to {
+    rotate: 16deg;
+  }
+}
+
+@keyframes bob {
+  from {
+    translate: -4px 0;
+  }
+
+  to {
+    translate: 4px -7px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.7rem;
+  }
+}
+
+/* Pantalla ancha */
+@container (min-width: 38rem) {
+  .verdict .answered {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .cuchara {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+/* El resto se ajusta al ancho del juego (no al de la ventana): el panel que lo contiene puede ser más estrecho que ella */
+@container (max-width: 29.99rem) {
+  .hud {
+    gap: 0.25rem;
+    padding: 0.35rem;
+  }
+
+  .hud-item {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'label'
+      'value';
+    justify-items: center;
+    padding: 0.2rem 0.1rem;
+    text-align: center;
+  }
+
+  .hud-icon {
+    display: none;
+  }
+
+  .hud-label {
+    font-size: 0.65rem;
+  }
+
+  .hud-value {
+    font-size: 0.9rem;
+  }
+
+  .hud-item[data-id='balance'] .hud-value {
+    font-size: 0.75rem;
+  }
+
+  /* Más alta y recortada por los lados: quien corre y lo que viene quedan a la vista */
+  .scene {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card,
+  .rules {
+    padding: 0.8rem;
+  }
+
+  .statement {
+    font-size: 1.05rem;
+  }
+
+  .answers {
+    gap: 0.5rem;
+  }
+
+  .answer {
+    gap: 0.3rem;
+    min-height: 3.2rem;
+    padding: 0.35rem 0.2rem;
+    font-size: 0.95rem;
+  }
+
+  .answer-icon {
+    font-size: 1.05rem;
+  }
+
+  .answer kbd {
+    display: none;
+  }
+
+  .meter {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .tools {
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .tools .btn {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .banner > svg {
+    display: none;
+  }
+
+  .verdict {
+    padding: 0.6rem 0.65rem;
+  }
+
+  .verdict-title {
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0.9rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .card,
+  .rules,
+  .statement,
+  .answer,
+  .verdict,
+  .btn,
+  .hud-item {
+    border: 2px solid ButtonText;
+  }
+
+  .answer[data-state] {
+    border: 5px solid Highlight;
+  }
+
+  .answer[aria-disabled='true'] {
+    border-style: dashed;
+  }
+
+  .answer:focus-visible,
+  .btn:focus-visible {
+    outline-color: Highlight;
+  }
+}
