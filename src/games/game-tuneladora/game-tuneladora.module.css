@@ -1,0 +1,1793 @@
+/* La tuneladora: el tablero de mando de la máquina, en gris oscuro y amarillo de obra */
+
+.tunnel,
+.init {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  color: #17181c;
+  background-color: #1d2026;
+  background-image: linear-gradient(180deg, transparent 0.45rem, #1d2026 0.45rem),
+    repeating-linear-gradient(135deg, #ffc400 0 0.6rem, #1d2026 0.6rem 1.2rem);
+  border-radius: 0.9rem;
+  container-type: inline-size;
+}
+
+.tunnel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1rem 1rem;
+  text-align: left;
+}
+
+/* Escenario: marcador, montaña y mandos */
+.screen {
+  overflow: hidden;
+  background: #2a2e37;
+  border: 4px solid #4a505c;
+  border-radius: 0.9rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.45rem;
+  list-style: none;
+  background: #2a2e37;
+  border-bottom: 0.3rem solid #ffc400;
+}
+
+.hud-item {
+  display: grid;
+  grid-template-areas:
+    'icon label'
+    'icon value';
+  grid-template-columns: auto 1fr;
+  column-gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.25rem 0.65rem;
+  color: #ffffff;
+  background: #121419;
+  border-radius: 0.35rem;
+}
+
+.hud-icon {
+  grid-area: icon;
+  font-size: 1.4rem;
+  color: #ffc400;
+}
+
+.hud-label {
+  grid-area: label;
+  padding-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hud-value {
+  grid-area: value;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La escena */
+.stage {
+  position: relative;
+  overflow: hidden;
+  /* En pantallas bajas la escena se achica para verse junto a los mandos */
+  height: max(15rem, min(75cqw, calc(100vh - 25rem), 25rem));
+  scroll-margin-block: 4.5rem 0.5rem;
+}
+
+.view {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ridge {
+  fill: #3f7d5a;
+}
+
+.surface {
+  fill: none;
+  stroke: #54a548;
+  stroke-width: 8;
+}
+
+.pine {
+  fill: #1f5c32;
+}
+
+.cottage {
+  fill: #b5482f;
+}
+
+.layer[data-row='0'] {
+  fill: #a06c40;
+}
+
+.layer[data-row='1'] {
+  fill: #8d5a38;
+}
+
+.layer[data-row='2'] {
+  fill: #7a4b33;
+}
+
+.layer[data-row='3'] {
+  fill: #68402f;
+}
+
+.layer[data-row='4'] {
+  fill: #55342a;
+}
+
+.pebble {
+  fill: rgb(255 226 190 / 0.28);
+}
+
+/* Lo que esconde la montaña */
+.rock-body {
+  fill: #9aa1aa;
+  stroke: #24272d;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.rock-light {
+  fill: #c9ced5;
+}
+
+.rock-dark {
+  fill: #6a717b;
+}
+
+.rock-crack {
+  fill: none;
+  stroke: #3d4249;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.water-body {
+  fill: #2381cc;
+  stroke: #c4e9ff;
+  stroke-width: 2.5;
+}
+
+.water-wave {
+  fill: none;
+  stroke: #e2f5ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.sample-glow {
+  fill: rgb(255 224 90 / 0.3);
+}
+
+.sample-body {
+  fill: #ffd23f;
+  stroke: #4d3300;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sample-edge {
+  fill: none;
+  stroke: #8a6200;
+  stroke-width: 1.5;
+}
+
+.sample-glint {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* El túnel: anillos de concreto */
+.tube,
+.hole,
+.rings {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tube {
+  stroke: #d9d3c5;
+  stroke-width: 40;
+}
+
+.hole {
+  stroke: #27211c;
+  stroke-width: 30;
+}
+
+.rings {
+  stroke: rgb(217 211 197 / 0.55);
+  stroke-width: 30;
+  stroke-linecap: butt;
+  stroke-dasharray: 2.5 24;
+}
+
+.mark circle {
+  fill: #ffffff;
+  stroke: #9c1f0c;
+  stroke-width: 2.5;
+}
+
+.mark path {
+  stroke: #9c1f0c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Lo que el radar no alcanza */
+.fog {
+  pointer-events: none;
+}
+
+.fog rect {
+  fill: #19120e;
+  opacity: 0.95;
+}
+
+.fog text {
+  font-size: 24px;
+  font-weight: 900;
+  text-anchor: middle;
+  fill: #a58f7a;
+}
+
+.fog[data-clear] {
+  opacity: 0;
+}
+
+.sweep {
+  pointer-events: none;
+}
+
+.sweep path {
+  stroke: #5ee0c0;
+  stroke-width: 5;
+  opacity: 0;
+}
+
+.outside {
+  pointer-events: none;
+}
+
+.outside-ground {
+  fill: #3f8a45;
+  stroke: #54a548;
+  stroke-width: 6;
+}
+
+.outside-sky {
+  stroke: #54a548;
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.portal-arch {
+  fill: #d6cfc1;
+  stroke: #2d2720;
+  stroke-width: 2.5;
+}
+
+.portal-hole {
+  fill: #17110d;
+}
+
+.portal[data-lit] .portal-hole {
+  fill: #fff0a6;
+}
+
+.portal-name {
+  font-size: 13px;
+  font-weight: 900;
+  text-anchor: middle;
+  fill: #ffffff;
+  stroke: #17110d;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.target {
+  fill: rgb(255 196 0 / 0.14);
+  stroke: #ffc400;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+  cursor: pointer;
+}
+
+.target:hover {
+  fill: rgb(255 196 0 / 0.35);
+}
+
+/* La máquina */
+.machine-tail,
+.machine-collar {
+  fill: #3b404a;
+  stroke: #121419;
+  stroke-width: 1.5;
+}
+
+.machine-body {
+  fill: #ffc400;
+}
+
+.machine-stripes {
+  fill: none;
+  stroke: #17181c;
+  stroke-width: 4;
+  opacity: 0.8;
+}
+
+.machine-body-edge {
+  fill: none;
+  stroke: #17181c;
+  stroke-width: 2;
+}
+
+.machine-cab {
+  fill: #c4e9ff;
+  stroke: #17181c;
+  stroke-width: 2;
+}
+
+.cutter-disc {
+  fill: #5b626d;
+  stroke: #121419;
+  stroke-width: 2;
+}
+
+.cutter-teeth {
+  fill: #eef0f3;
+  stroke: #121419;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.beam {
+  fill: rgb(255 244 170 / 0.55);
+}
+
+.vehicle-glass {
+  fill: #cdeaff;
+}
+
+.wheel {
+  fill: #101116;
+  stroke: #b8bdc6;
+  stroke-width: 2;
+}
+
+.alarm {
+  fill: #e02a10;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.banner {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  margin: 0;
+  padding: 0.25rem 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  white-space: nowrap;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 2rem;
+  box-shadow: 0 0.25rem 0 rgb(0 0 0 / 0.35);
+  translate: -50% 0;
+}
+
+.banner[data-tone='bad'] {
+  background: #9c1f0c;
+}
+
+.banner[data-tone='good'] {
+  background: #12663a;
+}
+
+.banner[data-tone='plain'] {
+  background: #17181c;
+}
+
+/* Bajo la escena: los mandos */
+.desk {
+  padding: 0.55rem 0.55rem 0.7rem;
+  color: #ffffff;
+  background: #2a2e37;
+  border-top: 3px solid #ffc400;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  background: #121419;
+  border: 2px solid #4a505c;
+  border-radius: 0.6rem;
+}
+
+.status-name {
+  display: grid;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.status-name small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffd95c;
+}
+
+.status-name strong {
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+/* El avance como una regla de obra */
+.road {
+  display: flex;
+  flex: 1 1 15rem;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.stops {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: linear-gradient(#8b909c, #8b909c) center / 100% 0.25rem no-repeat;
+}
+
+.stops li {
+  box-sizing: border-box;
+  width: 0.5rem;
+  height: 0.95rem;
+  background: #121419;
+  border: 2px solid #8b909c;
+  border-radius: 0.15rem;
+}
+
+.stops li[data-state='done'] {
+  background: #ffc400;
+  border-color: #ffc400;
+}
+
+.stops li[data-state='now'] {
+  background: #ffffff;
+  border: 3px solid #ffc400;
+  width: 0.75rem;
+}
+
+.bar {
+  flex: 1;
+  height: 0.65rem;
+  overflow: hidden;
+  background: #121419;
+  border: 2px solid #8b909c;
+  border-radius: 1rem;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #ffc400;
+}
+
+.operate {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.meter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ring {
+  margin: 0;
+  font-weight: 900;
+}
+
+.pips {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pips li {
+  box-sizing: border-box;
+  width: 1.6rem;
+  height: 0.85rem;
+  margin: 0;
+  border: 2px solid #8b909c;
+  border-radius: 0.25rem;
+}
+
+.pips li[data-now] {
+  border: 3px solid #ffc400;
+}
+
+.pips li[data-ground] {
+  border-color: #ffffff;
+}
+
+.pips li[data-ground='soil'] {
+  background: #d9a066;
+}
+
+.pips li[data-ground='rock'] {
+  background: repeating-linear-gradient(135deg, #9c1f0c 0 3px, #c9ced5 3px 6px);
+}
+
+.pips li[data-ground='water'] {
+  background: repeating-linear-gradient(45deg, #9c1f0c 0 3px, #5cb8f5 3px 6px);
+}
+
+.pips li[data-ground='sample'] {
+  background: #ffd23f;
+}
+
+.radar {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.1rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: 1rem;
+}
+
+.radar[data-radar='full'] {
+  color: #04342a;
+  background: #5ee0c0;
+}
+
+.radar[data-radar='short'] {
+  color: #3d1a05;
+  background: #ffbc8f;
+}
+
+.readout {
+  min-height: 2.5em;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+  align-content: center;
+}
+
+.readout[data-ground='rock'],
+.readout[data-ground='water'] {
+  color: #ffb9a8;
+}
+
+.readout[data-ground='sample'] {
+  color: #ffe066;
+}
+
+.moves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.move {
+  display: grid;
+  grid-template-areas:
+    'arrow name'
+    'chip chip';
+  grid-template-columns: auto auto;
+  gap: 0.25rem 0.45rem;
+  place-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 4.25rem;
+  padding: 0.35rem 0.4rem;
+  font: inherit;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #17181c;
+  background: #ffc400;
+  border: 2px solid transparent;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.25rem 0 #8a6a00;
+  cursor: pointer;
+}
+
+.move:hover:not([aria-disabled]) {
+  background: #ffd340;
+}
+
+.move:active:not([aria-disabled]) {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.05rem 0 #8a6a00;
+}
+
+.move:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.move[aria-disabled] {
+  cursor: default;
+}
+
+.move[data-closed] {
+  color: #dde0e6;
+  background: #3a3f4a;
+  border: 2px dashed #9aa0ac;
+  box-shadow: none;
+}
+
+.arrow {
+  grid-area: arrow;
+  justify-self: end;
+  font-size: 1.4rem;
+}
+
+.move-name {
+  grid-area: name;
+  justify-self: start;
+}
+
+.chip {
+  grid-area: chip;
+  justify-self: center;
+  max-width: 100%;
+  padding: 0 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #17181c;
+  background: #ffffff;
+  border: 1px solid #17181c;
+  border-radius: 1rem;
+}
+
+.chip[data-ground='soil'] {
+  background: #f6e2ca;
+}
+
+.chip[data-ground='rock'] {
+  color: #ffffff;
+  background: #9c1f0c;
+}
+
+.chip[data-ground='water'] {
+  color: #ffffff;
+  background: #0b4f86;
+}
+
+.chip[data-ground='sample'] {
+  background: #fff6c2;
+  border-style: dashed;
+}
+
+.chip[data-ground='exit'] {
+  background: #c9f7da;
+}
+
+.chip[data-ground='closed'] {
+  color: inherit;
+  background: transparent;
+  border-color: currentcolor;
+}
+
+/* Consola */
+.console {
+  display: grid;
+  min-width: 0;
+}
+
+.card {
+  --ghost-ink: #17181c;
+
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  color: #17181c;
+  background: #fffdf5;
+  border-top: 0.45rem solid #ffc400;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.card[data-summary] {
+  justify-items: center;
+  text-align: center;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+}
+
+.tag,
+.reward {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffd23f;
+  background: #17181c;
+  border-radius: 0.35rem;
+}
+
+.reward {
+  color: #17181c;
+  background: #ffc400;
+}
+
+.ask {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ask h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #4a4d57;
+}
+
+.note {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #17181c;
+  background: #fff0b8;
+  border-left: 0.35rem solid #8a6a00;
+  border-radius: 0.35rem;
+}
+
+.praise svg,
+.reward svg,
+.verdict-title svg {
+  flex: none;
+}
+
+.answers {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.answer {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.7rem 0.35rem 0.45rem;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #17181c;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: #ffffff;
+  border: 2px solid #17181c;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0 #17181c;
+  cursor: pointer;
+}
+
+.answer:hover:not([aria-disabled]) {
+  background: #fff3c4;
+}
+
+.answer:focus-visible {
+  outline: 3px solid #1c4fd6;
+  outline-offset: 3px;
+}
+
+.answer span:nth-child(2) {
+  min-width: 0;
+}
+
+.answer[data-crossed] {
+  color: #50535c;
+  text-decoration: line-through;
+  background: #ecebe6;
+  border-color: #71747d;
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+.letter {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #ffd23f;
+  background: #17181c;
+  border-radius: 0.35rem;
+}
+
+.answer[data-crossed] .letter {
+  color: #ffffff;
+  background: #5d6069;
+}
+
+.praise {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  color: #0a3320;
+  background: #e4f5e9;
+  border: 2px solid #12663a;
+  border-radius: 0.5rem;
+}
+
+.praise p {
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.praise p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.5rem;
+  align-items: center;
+}
+
+.points {
+  flex: none;
+  padding: 0.05rem 0.7rem;
+  font-weight: 900;
+  color: #ffd23f;
+  background: #17181c;
+  border-radius: 0.35rem;
+}
+
+.praise .points,
+.verdict-title .points {
+  margin-left: auto;
+}
+
+/* Avisos: la alarma, el radar, cada tramo y la apertura del túnel */
+.verdict {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  color: #17181c;
+  background: #e4f5e9;
+  border: 2px solid #12663a;
+  border-radius: 0.5rem;
+}
+
+.verdict[data-outcome='plain'] {
+  background: #fff3c4;
+  border-color: #8a6a00;
+}
+
+.verdict[data-outcome='drop'] {
+  color: #561505;
+  background: #fdeae3;
+  border-color: #9c1f0c;
+}
+
+.verdict-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.verdict-text {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.fact {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  line-height: 1.4;
+  color: #17181c;
+  background: #ffffff;
+  border-left: 0.35rem solid #ffc400;
+  border-radius: 0.35rem;
+}
+
+/* Botones */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.card[data-summary] .actions {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  font: inherit;
+  font-weight: 800;
+  color: #ffd23f;
+  background: #17181c;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0 #000000;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #30333d;
+}
+
+.btn:active {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.05rem 0 #000000;
+}
+
+.btn[data-variant='ghost'] {
+  color: var(--ghost-ink, #ffffff);
+  background: transparent;
+  border-color: currentcolor;
+  box-shadow: none;
+}
+
+.btn[data-variant='ghost']:hover {
+  background: #fff3c4;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #17181c;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px #ffffff;
+}
+
+/* Cierre */
+.medal {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.6rem;
+  color: #4a2d00;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc928 55%, #d68a00);
+  border-radius: 50%;
+  box-shadow: 0 0.25rem 0 #a56a00;
+}
+
+.medal[data-rank='2'] {
+  color: #25333a;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8dc 55%, #90a4ae);
+  box-shadow: 0 0.25rem 0 #607d8b;
+}
+
+.medal[data-rank='3'] {
+  color: #3d1c04;
+  background: radial-gradient(circle at 35% 30%, #ffe0c2, #d8935a 55%, #a05a22);
+  box-shadow: 0 0.25rem 0 #7a3f12;
+}
+
+.medal[data-rank='4'] {
+  color: #17181c;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #e3d9c4 55%, #a9987a);
+  box-shadow: 0 0.25rem 0 #7c6c50;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #75540a;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.summary-title:focus-visible,
+.rules-title:focus-visible {
+  outline: 3px solid #1c4fd6;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.summary-text {
+  margin: 0;
+}
+
+.figure {
+  display: grid;
+  gap: 0.35rem;
+  width: min(100%, 36rem);
+  margin: 0;
+}
+
+.figure figcaption {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #17181c;
+  border-radius: 0.5rem;
+}
+
+.map-sky {
+  fill: #9fd3f4;
+}
+
+.map-path {
+  fill: none;
+  stroke: #f2ecde;
+  stroke-linejoin: round;
+}
+
+.map-rock {
+  fill: #b9c0c9;
+  stroke: #24272d;
+  stroke-width: 1;
+}
+
+.map-water {
+  fill: #35a0e8;
+  stroke: #e2f5ff;
+  stroke-width: 1;
+}
+
+.map-sample {
+  fill: none;
+  stroke: #ffd23f;
+  stroke-width: 2;
+}
+
+.map-sample[data-taken] {
+  fill: #ffd23f;
+  stroke: #4d3300;
+  stroke-width: 1;
+}
+
+.map-hit {
+  fill: none;
+  stroke: #ff3b1f;
+  stroke-width: 3;
+}
+
+.map-end {
+  fill: #ffc400;
+  stroke: #17181c;
+  stroke-width: 2;
+}
+
+.showcase {
+  display: block;
+  width: min(100%, 28rem);
+  border: 4px solid #ffc400;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 0.4);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem;
+  background: #f4efe0;
+  border-radius: 0.5rem;
+}
+
+.stat dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a4d57;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.review {
+  width: 100%;
+  text-align: left;
+}
+
+.review summary {
+  padding: 0.5rem 0;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.review summary:focus-visible {
+  outline: 3px solid #1c4fd6;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.path {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.path li {
+  padding: 0.3rem 0.6rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  background: #ffffff;
+  border: 1px solid #d3c9ad;
+  border-radius: 0.4rem;
+}
+
+.path li::marker {
+  font-weight: 900;
+}
+
+.path li > span,
+.path li > b,
+.path li > small {
+  display: block;
+}
+
+.path li > b {
+  font-weight: 800;
+}
+
+.path small {
+  font-size: 0.85rem;
+  color: #4a4d57;
+}
+
+/* Efectos */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--fx-color);
+}
+
+/* Inicio */
+.init-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.init {
+  display: grid;
+  place-items: center;
+  min-height: 42rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.init-content {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: min(100%, 40rem);
+}
+
+.init-title {
+  margin: 0;
+  padding: 0.2em 0.8em 0.3em;
+  font-size: clamp(1.45rem, 6.6cqw, 2.8rem);
+  line-height: 1.12;
+  color: #17181c;
+  background: #ffc400;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.4rem 0 rgb(0 0 0 / 0.45);
+}
+
+.init-text {
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 0;
+  font-size: 1.05rem;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.init-content > .btn {
+  padding-inline: 2.5rem;
+  font-size: 1.15rem;
+  color: #17181c;
+  background: #ffc400;
+  border-color: #ffffff;
+}
+
+.init-content > .btn:hover {
+  background: #ffd340;
+}
+
+.init-content > .btn:focus-visible {
+  outline-color: #ffffff;
+  box-shadow: none;
+}
+
+.rules {
+  --ghost-ink: #17181c;
+
+  display: grid;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem;
+  text-align: left;
+  color: #17181c;
+  background: #fffdf5;
+  border-top: 0.45rem solid #ffc400;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.rules-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: inherit;
+}
+
+.rules-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.4;
+}
+
+/* Movimiento: solo si el sistema lo permite y el estudiante no detuvo las animaciones. Nada dura más de 5 s. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-stop-animations='true']) {
+    .answer,
+    .move {
+      transition:
+        background-color 0.15s,
+        border-color 0.15s;
+    }
+
+    .fog {
+      transition: opacity 0.35s;
+    }
+
+    .stage[data-phase='right'] .fog[data-fog='1'] {
+      transition-delay: 0.2s;
+    }
+
+    .stage[data-phase='right'] .fog[data-fog='2'] {
+      transition-delay: 0.4s;
+    }
+
+    .stage[data-phase='right'] .fog[data-fog='3'] {
+      transition-delay: 0.6s;
+    }
+
+    .sweep path {
+      animation: sweep 1.1s ease-in-out both;
+    }
+
+    .alarm {
+      animation: alarm 0.5s ease-in-out 4 both;
+    }
+
+    .stage[data-phase='wrong'] .rig {
+      animation: shake 0.25s ease-in-out 5;
+    }
+
+    .stage[data-phase='move'] .rig {
+      animation: shake 0.12s linear 5;
+    }
+
+    .stage[data-phase='move'] .cutter-teeth {
+      animation: spin 0.14s ease-in-out 6 alternate;
+    }
+
+    .sample-glow {
+      animation: beat 0.6s ease-in-out 6 alternate;
+    }
+
+    .mark circle,
+    .mark path {
+      animation: pop 0.35s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    }
+
+    .stops li[data-state='now'] {
+      animation: beat 0.5s ease-in-out 6 alternate;
+    }
+
+    .showcase .floating {
+      animation: bob 1.4s ease-in-out 3 alternate;
+    }
+
+    .banner {
+      animation: pop 0.35s 0.1s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    }
+
+    .ask,
+    .answers,
+    .status,
+    .operate,
+    .praise,
+    .verdict {
+      animation: rise 0.35s ease-out both;
+    }
+
+    .init-content {
+      animation: rise 0.5s ease-out both;
+    }
+  }
+}
+
+@keyframes sweep {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: var(--reach) 0;
+  }
+}
+
+@keyframes alarm {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+
+  50% {
+    opacity: 0.32;
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -1.5px 1px;
+  }
+
+  75% {
+    translate: 1.5px -1px;
+  }
+}
+
+@keyframes spin {
+  to {
+    translate: 0 7px;
+  }
+}
+
+@keyframes beat {
+  to {
+    scale: 1.15;
+  }
+}
+
+@keyframes bob {
+  to {
+    translate: 0 4px;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.7rem;
+  }
+}
+
+/* Pantalla ancha */
+@container (min-width: 38rem) {
+  .answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* En pantallas bajas el dibujo se achica: los nombres de las bocas crecen */
+@media (max-height: 45rem) {
+  .portal-name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 30rem) {
+  .tunnel {
+    padding: 0.9rem 0.5rem 0.75rem;
+  }
+}
+
+/* El resto se ajusta al ancho del juego (no al de la ventana): el panel que lo contiene puede ser más estrecho que ella */
+@container (max-width: 29.99rem) {
+  .screen {
+    border-width: 3px;
+  }
+
+  /* Angosto: la altura sigue al ancho para no dejar franjas vacías */
+  .stage {
+    height: max(11.5rem, 80cqw);
+  }
+
+  .hud {
+    grid-template-columns: repeat(4, auto);
+    gap: 0.2rem;
+    padding: 0.25rem;
+  }
+
+  .hud-item {
+    grid-template-areas:
+      'label'
+      'value';
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0.2rem 0.15rem;
+    text-align: center;
+  }
+
+  .hud-icon {
+    display: none;
+  }
+
+  .hud-label {
+    font-size: 0.62rem;
+  }
+
+  .hud-value {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  /* El dibujo se ve pequeño: la letra y las marcas crecen */
+  .portal-name {
+    font-size: 20px;
+  }
+
+  .banner {
+    top: 0.25rem;
+    padding: 0.1rem 0.75rem;
+    font-size: 0.85rem;
+    border-width: 2px;
+  }
+
+  .desk {
+    padding: 0.4rem 0.3rem 0.55rem;
+  }
+
+  .status {
+    gap: 0.3rem 0.6rem;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .status-name strong {
+    font-size: 0.9rem;
+  }
+
+  .road {
+    flex-basis: 100%;
+    font-size: 0.68rem;
+  }
+
+  .stops li {
+    width: 0.35rem;
+    height: 0.75rem;
+  }
+
+  .operate {
+    gap: 0.3rem;
+  }
+
+  .meter {
+    gap: 0.25rem 0.5rem;
+  }
+
+  .ring {
+    font-size: 0.85rem;
+  }
+
+  .pips li {
+    width: 1.1rem;
+    height: 0.7rem;
+  }
+
+  .radar {
+    padding-inline: 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .readout {
+    font-size: 0.76rem;
+  }
+
+  .moves {
+    gap: 0.3rem;
+  }
+
+  .move {
+    grid-template-areas:
+      'arrow'
+      'name'
+      'chip';
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.1rem;
+    padding: 0.25rem 0.15rem;
+    font-size: 0.82rem;
+  }
+
+  .arrow {
+    justify-self: center;
+    font-size: 1.15rem;
+  }
+
+  .move-name {
+    justify-self: center;
+  }
+
+  .chip {
+    padding-inline: 0.35rem;
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  .card {
+    padding: 0.75rem 0.6rem 0.8rem;
+  }
+
+  .rules {
+    padding: 0.9rem 0.6rem 0.8rem;
+  }
+
+  .tag,
+  .reward {
+    padding-inline: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .ask h3 {
+    font-size: 1.02rem;
+  }
+
+  .hint,
+  .praise,
+  .note {
+    font-size: 0.82rem;
+  }
+
+  .answer {
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.4rem 0.25rem 0.3rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .letter {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.85rem;
+  }
+
+  .quote {
+    font-size: 0.95rem;
+  }
+
+  .verdict {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .verdict-title {
+    font-size: 1rem;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0.9rem;
+  }
+
+  .stat dd {
+    font-size: 1.2rem;
+  }
+}
+
+/* Celulares muy angostos */
+@container (max-width: 16rem) {
+  .portal-name {
+    font-size: 24px;
+  }
+
+  .desk {
+    padding-inline: 0.2rem;
+  }
+
+  .moves {
+    gap: 0.2rem;
+  }
+
+  .move {
+    padding-inline: 0;
+    font-size: 0.74rem;
+  }
+
+  .chip {
+    padding-inline: 0.2rem;
+    font-size: 0.6rem;
+  }
+
+  .verdict-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .verdict-title .points {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (forced-colors: active) {
+  .card,
+  .rules,
+  .tag,
+  .reward,
+  .answer,
+  .letter,
+  .move,
+  .chip,
+  .radar,
+  .status,
+  .verdict,
+  .praise,
+  .note,
+  .btn,
+  .banner,
+  .hud-item {
+    border: 2px solid ButtonText;
+  }
+
+  .move {
+    border-width: 3px;
+  }
+
+  .chip {
+    border-width: 1px;
+  }
+
+  .move[data-closed] {
+    border: 2px dashed GrayText;
+  }
+
+  /* La montaña, la regla de avance, los anillos y el plano son imágenes: conservan sus colores */
+  .view,
+  .road,
+  .pips,
+  .chart,
+  .showcase {
+    forced-color-adjust: none;
+  }
+
+  .road {
+    color: CanvasText;
+  }
+
+  .stops li {
+    border-color: CanvasText;
+  }
+
+  .stops li[data-state='done'] {
+    background: CanvasText;
+  }
+
+  .move:focus-visible,
+  .answer:focus-visible,
+  .btn:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

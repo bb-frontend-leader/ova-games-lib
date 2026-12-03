@@ -1,0 +1,1612 @@
+/* Por el río Magdalena: un cartel de los vapores del río, con toldo de rayas, papel crema y agua verde azul */
+
+.magdalena,
+.init {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  color: #2b1a10;
+  background-color: #12343a;
+  /* El toldo del vapor */
+  background-image: repeating-linear-gradient(90deg, #c8432b 0 0.9rem, #fff3cf 0.9rem 1.8rem);
+  background-repeat: no-repeat;
+  background-size: 100% 0.65rem;
+  border-radius: 0.9rem;
+  container-type: inline-size;
+}
+
+.magdalena {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem 1rem 1rem;
+  text-align: left;
+}
+
+/* Escenario: marcador, río y timón */
+.screen {
+  overflow: hidden;
+  background: #1c4a2c;
+  border: 4px solid #e8c46a;
+  border-radius: 0.9rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+}
+
+.hud-item {
+  display: grid;
+  grid-template-areas:
+    'icon label'
+    'icon value';
+  grid-template-columns: auto 1fr;
+  column-gap: 0.55rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  background: #fbf3df;
+  border-radius: 0.5rem;
+}
+
+.hud-icon {
+  grid-area: icon;
+  font-size: 1.4rem;
+  color: #a8321c;
+}
+
+.hud-label {
+  grid-area: label;
+  padding-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #6b4a2a;
+}
+
+.hud-value {
+  grid-area: value;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* El río */
+.stage {
+  scroll-margin-block: 4.5rem 0.5rem;
+}
+
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  line-height: 1.25;
+  text-align: center;
+  background: #fbf3df;
+  border-block: 3px solid #e8c46a;
+}
+
+.alert strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.08rem;
+}
+
+.alert[data-tone='good'] {
+  color: #ffffff;
+  background: #1f6b34;
+}
+
+.alert[data-tone='bad'] {
+  color: #ffffff;
+  background: #a8321c;
+}
+
+.alert[data-tone='alert'] {
+  background: #f0b429;
+}
+
+.alert-icon {
+  flex: none;
+  font-size: 1.35rem;
+}
+
+.frame {
+  display: flex;
+  justify-content: center;
+  background: #2f6b2c;
+}
+
+.board {
+  position: relative;
+  flex: none;
+  /* En pantallas bajas el río se achica para verse junto al timón */
+  width: min(100%, 43rem, max(21rem, calc((100vh - 30rem) * 1.59)));
+  aspect-ratio: 35 / 22;
+  container-type: inline-size;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.over {
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Una columna por isla, con su brazo del norte y su brazo del sur */
+.column {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 20%;
+  pointer-events: none;
+}
+
+.arm {
+  position: absolute;
+  top: 12.7%;
+  left: 0;
+  display: flex;
+  gap: 6%;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 26.4%;
+  margin: 0;
+  padding: 0.6cqw 0 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 3px solid transparent;
+  border-radius: 34% / 40%;
+  opacity: 1;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.arm[data-side='1'] {
+  top: 60.9%;
+  align-items: flex-end;
+  padding: 0 0 0.6cqw;
+}
+
+.arm:not(:disabled) {
+  border-color: #fff3cf;
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.arm:not(:disabled):hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.arm:not(:disabled)[data-on] {
+  background: rgb(255 210 63 / 0.22);
+  border-color: #ffd23f;
+  border-width: 5px;
+  border-style: solid;
+}
+
+.arm:not(:disabled)[data-on]::after {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #2b1a10;
+  content: '✓';
+  content: '✓' / '';
+  background: #ffd23f;
+  border: 2px solid #2b1a10;
+  border-radius: 50%;
+}
+
+.arm[data-grounded] {
+  border: 5px solid #ff6a4a;
+}
+
+.arm:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px #12343a;
+}
+
+.depth {
+  padding: 0.05em 0.4em;
+  font-size: clamp(0.78rem, 3.6cqw, 1.3rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: #2b1a10;
+  white-space: nowrap;
+  background: #fff8e4;
+  border: 2px solid #2b1a10;
+  border-radius: 0.45em;
+}
+
+.arm[data-murky] .depth {
+  min-width: 1.6em;
+  color: #fff3cf;
+  text-align: center;
+  background: #3b2a18;
+  border-color: #fff3cf;
+}
+
+.dock {
+  display: block;
+  flex: none;
+  width: 30%;
+  max-width: 2.6rem;
+  aspect-ratio: 1;
+}
+
+/* El tramo sin abrir */
+.fog-note {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  width: max-content;
+  max-width: 80%;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(0.85rem, 3.4cqw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff3cf;
+  text-align: center;
+  background: #12343a;
+  border: 2px solid #e8c46a;
+  border-radius: 0.6rem;
+  translate: -50% -50%;
+}
+
+/* Bajo el río */
+.desk {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.6rem 0.65rem 0.7rem;
+  color: #ffffff;
+  border-top: 3px solid #e8c46a;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: center;
+}
+
+.status-name {
+  display: grid;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.status-name small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffe08a;
+}
+
+.status-name strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+}
+
+/* Los puertos del viaje, sobre una línea de agua */
+.stops {
+  display: flex;
+  flex: 1 1 8rem;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding-block: 0.25rem;
+  background: linear-gradient(#a9dcd2, #a9dcd2) center / 100% 3px no-repeat;
+}
+
+.stops i {
+  box-sizing: border-box;
+  flex: 0 1 0.95rem;
+  height: 0.95rem;
+  background: #12343a;
+  border: 2px solid #a9dcd2;
+  border-radius: 50%;
+}
+
+.stops i[data-now] {
+  background: #ffd23f;
+  border: 3px solid #ffffff;
+}
+
+.stops i[data-result='full'] {
+  background: #8be07a;
+  border-color: #ffffff;
+}
+
+.stops i[data-result='part'] {
+  background: #fff3cf;
+  border-color: #8a5526;
+}
+
+.stops i[data-result='ground'] {
+  background: #ff6a4a;
+  border-color: #ffffff;
+  border-radius: 0.2rem;
+}
+
+.status-note {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffe08a;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  background: rgb(255 255 255 / 0.1);
+  border-radius: 0.6rem;
+}
+
+.legend li > span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.legend b {
+  font-size: 0.9rem;
+}
+
+.legend small {
+  font-size: 0.78rem;
+  color: #d3efe4;
+}
+
+.legend-art {
+  display: block;
+  flex: none;
+  width: 2.8rem;
+  height: 2.2rem;
+}
+
+.panel {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.study {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  align-content: center;
+  align-items: center;
+  min-height: 2.9rem;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Lo escogido en cada isla */
+.study span {
+  padding: 0.15rem 0.65rem;
+  border: 2px dashed #a9dcd2;
+  border-radius: 1rem;
+}
+
+.study span[data-set] {
+  color: #2b1a10;
+  background: #ffe08a;
+  border: 2px solid #ffffff;
+}
+
+.helm {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.4rem 1.5rem;
+  font: inherit;
+  font-weight: 900;
+  color: #2b1a10;
+  background: #f0b429;
+  border: 2px solid transparent;
+  border-radius: 2rem;
+  box-shadow: 0 0.25rem 0 #8a5a00;
+  cursor: pointer;
+}
+
+.helm:hover:not([aria-disabled]) {
+  background: #ffc852;
+}
+
+.helm:active:not([aria-disabled]) {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.05rem 0 #8a5a00;
+}
+
+.helm:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.helm[aria-disabled] {
+  color: #e4f3ea;
+  background: #143521;
+  border: 2px dashed #a9dcd2;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Consola */
+.console {
+  display: grid;
+  min-width: 0;
+}
+
+.card {
+  --ghost-ink: #2b1a10;
+
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  color: #2b1a10;
+  background: #fbf3df;
+  border: 6px double #8a5526;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.card[data-summary] {
+  justify-items: center;
+  text-align: center;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+}
+
+.tag,
+.reward {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff3cf;
+  background: #175a6b;
+  border-radius: 2rem;
+}
+
+.reward {
+  color: #2b1a10;
+  background: #f0b429;
+}
+
+.ask {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ask h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #6b4a2a;
+}
+
+.note {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  background: #e2f0e8;
+  border-left: 0.35rem solid #175a6b;
+  border-radius: 0.4rem;
+}
+
+.praise svg,
+.reward svg,
+.verdict-title svg {
+  flex: none;
+}
+
+.answers {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.answer {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.5rem;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #2b1a10;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: #ffffff;
+  border: 2px solid #175a6b;
+  border-radius: 2rem;
+  box-shadow: 0 0.25rem 0 #175a6b;
+  cursor: pointer;
+}
+
+.answer:hover:not([aria-disabled]) {
+  background: #eaf6f1;
+}
+
+.answer:focus-visible {
+  outline: 3px solid #1c4fd6;
+  outline-offset: 3px;
+}
+
+.answer span:nth-child(2) {
+  min-width: 0;
+}
+
+.answer[data-crossed] {
+  color: #5d5348;
+  text-decoration: line-through;
+  background: #ece6d8;
+  border-color: #7d7264;
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* La letra va en un salvavidas, cada uno de un color */
+.letter {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.3rem;
+  height: 2.3rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-transform: uppercase;
+  background: #a8321c;
+  border: 3px dashed #fff3cf;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #a8321c;
+}
+
+.answer:nth-child(2) .letter {
+  background: #175a6b;
+  box-shadow: 0 0 0 2px #175a6b;
+}
+
+.answer:nth-child(3) .letter {
+  background: #1f6b34;
+  box-shadow: 0 0 0 2px #1f6b34;
+}
+
+.answer:nth-child(4) .letter {
+  background: #6a3a8a;
+  box-shadow: 0 0 0 2px #6a3a8a;
+}
+
+.answer:nth-child(5) .letter {
+  background: #8a4b00;
+  box-shadow: 0 0 0 2px #8a4b00;
+}
+
+.answer:nth-child(6) .letter {
+  background: #1d3f8a;
+  box-shadow: 0 0 0 2px #1d3f8a;
+}
+
+.answer[data-crossed] .letter {
+  background: #6b6157;
+  box-shadow: 0 0 0 2px #6b6157;
+}
+
+.praise {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  color: #123d1f;
+  background: #e5f3df;
+  border: 2px solid #1f6b34;
+  border-radius: 0.6rem;
+}
+
+.praise p {
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.praise p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.5rem;
+  align-items: center;
+}
+
+.points {
+  flex: none;
+  padding: 0.05rem 0.75rem;
+  font-weight: 900;
+  color: #fff3cf;
+  background: #175a6b;
+  border-radius: 2rem;
+}
+
+.praise .points,
+.verdict-title .points {
+  margin-left: auto;
+}
+
+/* Avisos: la respuesta, el tramo y cómo salió el recorrido */
+.verdict {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  color: #2b1a10;
+  background: #e5f3df;
+  border: 2px solid #1f6b34;
+  border-radius: 0.7rem;
+}
+
+.verdict[data-outcome='plain'] {
+  background: #ffeab5;
+  border-color: #8a5a00;
+}
+
+.verdict[data-outcome='drop'] {
+  color: #5a180c;
+  background: #fde5de;
+  border-color: #a8321c;
+}
+
+.verdict-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.verdict-text {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.report {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.4;
+}
+
+.report li {
+  margin: 0;
+}
+
+.fact {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  line-height: 1.4;
+  color: #2b1a10;
+  background: #ffffff;
+  border-left: 0.35rem solid #175a6b;
+  border-radius: 0.4rem;
+}
+
+/* Botones */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.card[data-summary] .actions {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.5rem;
+  font: inherit;
+  font-weight: 800;
+  color: #fff3cf;
+  background: #a8321c;
+  border: 2px solid transparent;
+  border-radius: 2rem;
+  box-shadow: 0 0.25rem 0 #561509;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #8c2614;
+}
+
+.btn:active {
+  translate: 0 0.2rem;
+  box-shadow: 0 0.05rem 0 #561509;
+}
+
+.btn[data-variant='ghost'] {
+  color: var(--ghost-ink, #ffffff);
+  background: transparent;
+  border-color: currentcolor;
+  box-shadow: none;
+}
+
+.btn[data-variant='ghost']:hover {
+  background: #ffeab5;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #2b1a10;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px #ffffff;
+}
+
+/* Bitácora */
+.medal {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.8rem;
+  color: #4a2d00;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc928 55%, #d68a00);
+  border-radius: 50%;
+  box-shadow: 0 0.25rem 0 #a56a00;
+}
+
+.medal[data-rank='2'] {
+  color: #25333a;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8dc 55%, #90a4ae);
+  box-shadow: 0 0.25rem 0 #607d8b;
+}
+
+.medal[data-rank='3'] {
+  color: #3d1c04;
+  background: radial-gradient(circle at 35% 30%, #ffe0c2, #d8935a 55%, #a05a22);
+  box-shadow: 0 0.25rem 0 #7a3f12;
+}
+
+.medal[data-rank='4'] {
+  color: #12343a;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #cde6e4 55%, #86b7bb);
+  box-shadow: 0 0.25rem 0 #4f858c;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #a8321c;
+}
+
+.summary-title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.summary-title:focus-visible,
+.rules-title:focus-visible {
+  outline: 3px solid #1c4fd6;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.summary-text {
+  margin: 0;
+}
+
+.figure {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.caption {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.voyage {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.voyage > p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #6b4a2a;
+}
+
+.ports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ports li {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  background: #ffeab5;
+  border: 2px dashed #8a5a00;
+  border-radius: 2rem;
+}
+
+.ports li[data-result='full'] {
+  background: #e5f3df;
+  border-color: #1f6b34;
+  border-style: solid;
+}
+
+.ports li[data-result='ground'] {
+  background: #fde5de;
+  border-color: #a8321c;
+}
+
+.ports svg {
+  flex: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem;
+  background: #f2e4c2;
+  border-radius: 0.6rem;
+}
+
+.stat dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5c3f22;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.review {
+  width: 100%;
+  text-align: left;
+}
+
+.review summary {
+  padding: 0.5rem 0;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.review summary:focus-visible {
+  outline: 3px solid #1c4fd6;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.path {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.path li {
+  padding: 0.3rem 0.6rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  background: #ffffff;
+  border: 1px solid #d9c493;
+  border-radius: 0.4rem;
+}
+
+.path li::marker {
+  font-weight: 900;
+}
+
+.path li > span,
+.path li > b,
+.path li > small {
+  display: block;
+}
+
+.path li > b {
+  font-weight: 800;
+}
+
+.path small {
+  font-size: 0.85rem;
+  color: #6b4a2a;
+}
+
+/* Efectos */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--fx-color);
+}
+
+/* Inicio */
+.init-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.init {
+  display: grid;
+  place-items: center;
+  min-height: 42rem;
+  padding: 1.75rem 1rem 1.5rem;
+  text-align: center;
+}
+
+.init-content {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: min(100%, 40rem);
+}
+
+.init-title {
+  margin: 0;
+  padding: 0.25em 0.8em 0.3em;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.45rem, 6cqw, 2.5rem);
+  line-height: 1.15;
+  color: #2b1a10;
+  text-wrap: balance;
+  background: #fbf3df;
+  border: 6px double #a8321c;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.4rem 0 rgb(0 0 0 / 0.45);
+}
+
+.init-text {
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 0;
+  font-size: 1.05rem;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.init-content > .btn {
+  padding-inline: 2.5rem;
+  font-size: 1.15rem;
+  color: #2b1a10;
+  background: #f0b429;
+  border-color: #ffffff;
+}
+
+.init-content > .btn:hover {
+  background: #ffc852;
+}
+
+.init-content > .btn:focus-visible {
+  outline-color: #ffffff;
+  box-shadow: none;
+}
+
+.showcase {
+  display: block;
+  width: min(100%, 28rem);
+  border: 4px solid #e8c46a;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 0.45);
+}
+
+.rules {
+  --ghost-ink: #2b1a10;
+
+  display: grid;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem;
+  color: #2b1a10;
+  text-align: left;
+  background: #fbf3df;
+  border: 6px double #8a5526;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.45);
+}
+
+.rules-title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.45rem;
+  color: inherit;
+}
+
+.rules-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.4;
+}
+
+/* Movimiento: solo si el sistema lo permite y el estudiante no detuvo las animaciones. Nada dura más de 5 s. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-stop-animations='true']) {
+    .answer,
+    .arm {
+      transition:
+        background-color 0.15s,
+        border-color 0.15s;
+    }
+
+    /* La corriente baja mientras se prepara la ruta */
+    .stage[data-phase='ask'] .ripples,
+    .stage[data-phase='plan'] .ripples {
+      animation: current 1.2s linear 4;
+    }
+
+    /* El vapor se mece en el muelle */
+    .stage[data-phase='ask'] .boat,
+    .stage[data-phase='plan'] .boat,
+    .stage[data-phase='port'] .boat {
+      animation: bob 1.5s ease-in-out 3;
+    }
+
+    .stage[data-phase='wrong'] .frame {
+      animation: shake 0.4s ease-in-out 3;
+    }
+
+    .stage[data-phase='ask'] .fog,
+    .stage[data-phase='wrong'] .fog {
+      animation: drift 2.2s ease-in-out 2;
+    }
+
+    .stage[data-phase='right'] .fog {
+      animation: lift 1.4s ease-out both;
+    }
+
+    .stage[data-phase='plan'] .column {
+      animation: appear 0.5s ease-out both;
+    }
+
+    .tow {
+      animation: appear 0.35s ease-out both;
+    }
+
+    .alert[data-tone] strong,
+    .study span[data-set] {
+      animation: pop 0.35s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    }
+
+    .cover-boat {
+      animation: cruise 1.6s ease-in-out 3;
+    }
+
+    .ask,
+    .answers,
+    .praise,
+    .verdict {
+      animation: arrive 0.35s ease-out both;
+    }
+
+    .init-content {
+      animation: arrive 0.5s ease-out both;
+    }
+  }
+}
+
+@keyframes current {
+  to {
+    stroke-dashoffset: -52;
+  }
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes cruise {
+  50% {
+    translate: 12px -4px;
+  }
+}
+
+@keyframes drift {
+  50% {
+    translate: 12px 0;
+  }
+}
+
+/* La niebla empieza a abrirse antes de ir al timón */
+@keyframes lift {
+  to {
+    opacity: 0.45;
+    translate: 40px 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -5px 0;
+  }
+
+  75% {
+    translate: 5px 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.7rem;
+  }
+}
+
+/* Pantalla ancha */
+@container (min-width: 38rem) {
+  .answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+  }
+}
+
+@media (max-width: 30rem) {
+  .magdalena {
+    padding: 1.1rem 0.5rem 0.75rem;
+  }
+}
+
+/* El resto se ajusta al ancho del juego (no al de la ventana): el panel que lo contiene puede ser más estrecho que ella */
+@container (max-width: 29.99rem) {
+  .screen {
+    border-width: 3px;
+  }
+
+  .hud {
+    grid-template-columns: repeat(4, auto);
+    gap: 0.2rem;
+    padding: 0.25rem;
+  }
+
+  .hud-item {
+    grid-template-areas:
+      'label'
+      'value';
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0.2rem 0.15rem;
+    text-align: center;
+    border-radius: 0.35rem;
+  }
+
+  .hud-icon {
+    display: none;
+  }
+
+  .hud-label {
+    font-size: 0.62rem;
+  }
+
+  .hud-value {
+    font-size: 0.82rem;
+  }
+
+  .alert {
+    gap: 0.1rem 0.4rem;
+    padding-inline: 0.3rem;
+  }
+
+  .alert strong {
+    font-size: 0.85rem;
+  }
+
+  .alert-icon {
+    font-size: 1rem;
+  }
+
+  .board {
+    width: 100%;
+  }
+
+  .arm {
+    border-width: 2px;
+  }
+
+  .arm:not(:disabled)[data-on],
+  .arm[data-grounded] {
+    border-width: 3px;
+  }
+
+  .arm:not(:disabled)[data-on]::after {
+    width: 1.05rem;
+    height: 1.05rem;
+    font-size: 0.65rem;
+  }
+
+  .depth {
+    padding-inline: 0.25em;
+    border-width: 1px;
+  }
+
+  .desk {
+    gap: 0.4rem;
+    padding: 0.45rem 0.4rem 0.55rem;
+  }
+
+  .status {
+    gap: 0.25rem 0.55rem;
+  }
+
+  .status-name strong {
+    font-size: 0.9rem;
+  }
+
+  .stops {
+    flex-basis: 7rem;
+    gap: 0.1rem;
+  }
+
+  .stops i {
+    flex-basis: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .status-note {
+    font-size: 0.72rem;
+  }
+
+  .legend {
+    gap: 0.25rem;
+  }
+
+  .legend li {
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.25rem 0.15rem;
+    text-align: center;
+  }
+
+  .legend b {
+    font-size: 0.72rem;
+  }
+
+  .legend small {
+    font-size: 0.65rem;
+  }
+
+  .legend-art {
+    width: 2.1rem;
+    height: 1.7rem;
+  }
+
+  .study {
+    gap: 0.25rem;
+    justify-content: center;
+    min-height: 2rem;
+    font-size: 0.75rem;
+  }
+
+  .study span {
+    padding: 0.1rem 0.4rem;
+  }
+
+  .helm {
+    padding-inline: 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .card {
+    padding: 0.7rem 0.5rem 0.75rem;
+    border-width: 4px;
+  }
+
+  .rules {
+    padding: 0.85rem 0.55rem 0.75rem;
+    border-width: 4px;
+  }
+
+  .tag,
+  .reward {
+    padding-inline: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .ask h3 {
+    font-size: 1.05rem;
+  }
+
+  .hint,
+  .praise,
+  .note {
+    font-size: 0.82rem;
+  }
+
+  .answer {
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .letter {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.8rem;
+    border-width: 2px;
+  }
+
+  .quote {
+    font-size: 0.95rem;
+  }
+
+  .verdict {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .verdict-title {
+    font-size: 1rem;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0.9rem;
+  }
+
+  .stat dd {
+    font-size: 1.2rem;
+  }
+
+  .ports li {
+    font-size: 0.75rem;
+  }
+}
+
+/* En un río angosto, la etiqueta del calado crece para poderse leer */
+@container (max-width: 24rem) {
+  .draft {
+    scale: 1.45;
+  }
+}
+
+/* Celulares muy angostos */
+@container (max-width: 16rem) {
+  .desk {
+    padding-inline: 0.25rem;
+  }
+
+  .legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legend li {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  /* Los brazos quedan muy chicos: la cifra y la caja se aprietan */
+  .arm {
+    gap: 2%;
+  }
+
+  .depth {
+    padding-inline: 0.15em;
+    font-size: 0.7rem;
+  }
+
+  .dock {
+    width: 24%;
+  }
+
+  /* La marca va más afuera para no tapar la profundidad */
+  .arm:not(:disabled)[data-on]::after {
+    top: -0.6rem;
+    right: -0.45rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    font-size: 0.55rem;
+  }
+
+  .arm[data-side='1']:not(:disabled)[data-on]::after {
+    top: -0.45rem;
+  }
+
+  .verdict-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .verdict-title .points {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (forced-colors: active) {
+  .card,
+  .rules,
+  .tag,
+  .reward,
+  .answer,
+  .letter,
+  .helm,
+  .verdict,
+  .praise,
+  .note,
+  .btn,
+  .alert,
+  .hud-item,
+  .ports li,
+  .study span {
+    border: 2px solid ButtonText;
+  }
+
+  .helm[aria-disabled] {
+    border: 2px dashed GrayText;
+  }
+
+  .study span:not([data-set]) {
+    border-style: dashed;
+  }
+
+  /* El río, los dibujos y los puntos del viaje son imágenes: conservan sus colores */
+  .frame,
+  .legend-art,
+  .stops,
+  .showcase {
+    forced-color-adjust: none;
+  }
+
+  .stops {
+    padding-inline: 0.35rem;
+    background-color: #12343a;
+    border-radius: 1rem;
+  }
+
+  .answer:focus-visible,
+  .btn:focus-visible,
+  .helm:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

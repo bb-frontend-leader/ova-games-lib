@@ -619,6 +619,105 @@ export const games: Game[] = [
     category: 'organize'
   },
   {
+    link: '/juegos/apiario',
+    kind: 'game',
+    title: 'El Apiario',
+    description: 'Cada acierto da una abeja: ponga cada una donde coseche más miel.',
+    url: 'assets/images/imgsGames/apiario.png',
+    alt: 'Panal de celdas hexagonales tapadas con signos de pregunta',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/tiro-con-arco',
+    kind: 'game',
+    title: 'Tiro con Arco',
+    description: 'Responda con una flecha: apunte, tense el arco y dé en el objetivo correcto.',
+    url: 'assets/images/imgsGames/arco.png',
+    alt: 'Campo de tiro con arco, objetivos con letras y una bandera al viento',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/buceo-en-providencia',
+    kind: 'game',
+    title: 'Buceo en Providencia',
+    description: 'Cada acierto llena el tanque: baje, fotografíe especies y vuelva al bote.',
+    url: 'assets/images/imgsGames/buceo.png',
+    alt: 'Bote sobre el mar de Providencia con cinco niveles de profundidad',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/parque-eolico',
+    kind: 'game',
+    title: 'Parque Eólico en La Guajira',
+    description: 'Cada acierto da un aerogenerador: ubíquelo donde produzca más energía.',
+    url: 'assets/images/imgsGames/eolico.png',
+    alt: 'Mapa en cuadrícula de La Guajira con rancherías, un jagüey y flamencos',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/guardianes-de-la-red',
+    kind: 'game',
+    title: 'Guardianes de la Red',
+    description: 'Cada acierto da una defensa: proteja el servidor de virus, gusanos y troyanos.',
+    url: 'assets/images/imgsGames/guardianes.png',
+    alt: 'Camino desde internet hasta un servidor, con casillas para las defensas',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/laboratorio',
+    kind: 'game',
+    title: 'El Laboratorio',
+    description: 'Cada acierto da un vertido: llene el matraz justo hasta la marca.',
+    url: 'assets/images/imgsGames/laboratorio.png',
+    alt: 'Matraz de laboratorio con una marca de meta',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/rio-magdalena',
+    kind: 'game',
+    title: 'Por el Río Magdalena',
+    description: 'Cada acierto abre un tramo: escoja el brazo del río y lleve la carga al puerto.',
+    url: 'assets/images/imgsGames/magdalena.png',
+    alt: 'Barco en el río Magdalena frente a un tramo cubierto de niebla',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/metrocable',
+    kind: 'game',
+    title: 'El Metrocable',
+    description: 'Cada acierto construye un tramo: ubique la torre para que la cabina pase.',
+    url: 'assets/images/imgsGames/metrocable.png',
+    alt: 'Ladera con la estación base y tres sitios para la torre del metrocable',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/parapente',
+    kind: 'game',
+    title: 'Parapente en Roldanillo',
+    description: 'Vuele sobre el valle y aterrice en la zona de la respuesta correcta.',
+    url: 'assets/images/imgsGames/parapente.png',
+    alt: 'Parapente sobre un valle con térmicas y tres zonas de aterrizaje',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/pinball',
+    kind: 'game',
+    title: 'El Pinball',
+    description: 'Lance la bola con la fuerza justa y golpee el objetivo de la respuesta.',
+    url: 'assets/images/imgsGames/pinball.png',
+    alt: 'Mesa de pinball con objetivos marcados con letras',
+    category: 'questions'
+  },
+  {
+    link: '/juegos/tuneladora',
+    kind: 'game',
+    title: 'La Tuneladora',
+    description: 'Cada acierto excava un tramo: esquive la roca y el agua hasta la salida.',
+    url: 'assets/images/imgsGames/tuneladora.png',
+    alt: 'Corte de una montaña con la tuneladora en la entrada',
+    category: 'questions'
+  },
+  {
     link: '/actividades/seleccion-unica',
     kind: 'activity',
     title: 'Selección única',

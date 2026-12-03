@@ -13,7 +13,7 @@ Cada juego tiene su **demo en vivo** 🕹️ y una explicación clara de cómo f
 
 | Tipo               | Cuántos | Cómo son                                         |
 | ------------------ | ------- | ------------------------------------------------ |
-| 🎮 **Juegos**      | 64      | Con ambientación, puntos y animaciones           |
+| 🎮 **Juegos**      | 75      | Con ambientación, puntos y animaciones           |
 | 📝 **Actividades** | 11      | Sobrias, para practicar y comprobar un contenido |
 
 En la página de inicio se puede 🔎 buscar por texto y filtrar por tipo y por categoría.
@@ -100,6 +100,17 @@ npm run dev
 | ❓ Preguntas | 🎁 Vara de Premios                      | `/juegos/vara-de-premios`             |
 | ❓ Preguntas | 🚴 La Vuelta en Bicicleta               | `/juegos/vuelta-en-bicicleta`         |
 | ❓ Preguntas | 🥎 Yermis                               | `/juegos/yermis`                      |
+| ❓ Preguntas | 🐝 El Apiario                           | `/juegos/apiario`                     |
+| ❓ Preguntas | 🏹 Tiro con Arco                        | `/juegos/tiro-con-arco`               |
+| ❓ Preguntas | 🤿 Buceo en Providencia                 | `/juegos/buceo-en-providencia`        |
+| ❓ Preguntas | 🌬️ Parque Eólico en La Guajira          | `/juegos/parque-eolico`               |
+| ❓ Preguntas | 🛡️ Guardianes de la Red                 | `/juegos/guardianes-de-la-red`        |
+| ❓ Preguntas | 🧪 El Laboratorio                       | `/juegos/laboratorio`                 |
+| ❓ Preguntas | 🚢 Por el Río Magdalena                 | `/juegos/rio-magdalena`               |
+| ❓ Preguntas | 🚠 El Metrocable                        | `/juegos/metrocable`                  |
+| ❓ Preguntas | 🪂 Parapente en Roldanillo              | `/juegos/parapente`                   |
+| ❓ Preguntas | 🕹️ El Pinball                           | `/juegos/pinball`                     |
+| ❓ Preguntas | 🚇 La Tuneladora                        | `/juegos/tuneladora`                  |
 | 🔤 Palabras  | 🎈 Globos de Palabras: Ordena y Aprende | `/juegos/globos`                      |
 | 🔤 Palabras  | 🤿 Rescate Submarino de Letras          | `/juegos/rescate-submarino`           |
 | 🔤 Palabras  | 🎣 Pesca Correcta                       | `/juegos/pesca`                       |

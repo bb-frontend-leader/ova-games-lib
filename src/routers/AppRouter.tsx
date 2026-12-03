@@ -100,6 +100,17 @@ const GameVaraPremiosPage = lazy(() => import('../pages/gameVaraPremios'));
 const GameVueltaPage = lazy(() => import('../pages/gameVuelta'));
 const GameYermisPage = lazy(() => import('../pages/gameYermis'));
 const GameZancosPage = lazy(() => import('../pages/gameZancos'));
+const GameApiarioPage = lazy(() => import('../pages/gameApiario'));
+const GameArcoPage = lazy(() => import('../pages/gameArco'));
+const GameBuceoPage = lazy(() => import('../pages/gameBuceo'));
+const GameEolicoPage = lazy(() => import('../pages/gameEolico'));
+const GameGuardianesPage = lazy(() => import('../pages/gameGuardianes'));
+const GameLaboratorioPage = lazy(() => import('../pages/gameLaboratorio'));
+const GameMagdalenaPage = lazy(() => import('../pages/gameMagdalena'));
+const GameMetrocablePage = lazy(() => import('../pages/gameMetrocable'));
+const GameParapentePage = lazy(() => import('../pages/gameParapente'));
+const GamePinballPage = lazy(() => import('../pages/gamePinball'));
+const GameTuneladoraPage = lazy(() => import('../pages/gameTuneladora'));
 
 const ActivityCheckboxPage = lazy(() => import('../pages/activityCheckbox'));
 const ActivityCrosswordPage = lazy(() => import('../pages/activityCrossword'));
@@ -190,6 +201,17 @@ export default function AppRouter() {
           <Route path="/juegos/vuelta-en-bicicleta" element={<GameVueltaPage />} />
           <Route path="/juegos/yermis" element={<GameYermisPage />} />
           <Route path="/juegos/carrera-de-zancos" element={<GameZancosPage />} />
+          <Route path="/juegos/apiario" element={<GameApiarioPage />} />
+          <Route path="/juegos/tiro-con-arco" element={<GameArcoPage />} />
+          <Route path="/juegos/buceo-en-providencia" element={<GameBuceoPage />} />
+          <Route path="/juegos/parque-eolico" element={<GameEolicoPage />} />
+          <Route path="/juegos/guardianes-de-la-red" element={<GameGuardianesPage />} />
+          <Route path="/juegos/laboratorio" element={<GameLaboratorioPage />} />
+          <Route path="/juegos/rio-magdalena" element={<GameMagdalenaPage />} />
+          <Route path="/juegos/metrocable" element={<GameMetrocablePage />} />
+          <Route path="/juegos/parapente" element={<GameParapentePage />} />
+          <Route path="/juegos/pinball" element={<GamePinballPage />} />
+          <Route path="/juegos/tuneladora" element={<GameTuneladoraPage />} />
 
           <Route path="/actividades/seleccion-multiple" element={<ActivityCheckboxPage />} />
           <Route path="/actividades/crucigrama" element={<ActivityCrosswordPage />} />
